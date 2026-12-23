@@ -3,7 +3,11 @@ import { expect, test } from '@playwright/test';
 async function shot(page, name) {
   await page.evaluate(async () => {
     await document.fonts.ready;
-    const near = [...document.images].filter((i) => i.getBoundingClientRect().top < innerHeight);
+    // Only what is in the window: a lazy image scrolled past may never load.
+    const near = [...document.images].filter((i) => {
+      const box = i.getBoundingClientRect();
+      return box.bottom > 0 && box.top < innerHeight;
+    });
     await Promise.all(near.map((i) => i.decode().catch(() => {})));
   });
   await expect(page).toHaveScreenshot(`${name}.png`);
