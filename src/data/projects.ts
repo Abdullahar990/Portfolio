@@ -455,8 +455,7 @@ export const projectsData = [
       },
       {
         title: 'Split with a fixed seed',
-        description:
-          'Images and their label files are divided 80/20 with a fixed random state, so the split can be repeated.',
+        description: 'Images and their label files are divided 80/20 with a fixed random state.',
       },
       {
         title: 'Start from a small model',

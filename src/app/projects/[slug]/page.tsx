@@ -88,14 +88,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
         {project.image && project.imageCaption && (
           <figure className="case-samples">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              width={1100}
-              height={1976}
-              sizes="(max-width: 799px) 100vw, 800px"
-              quality={85}
-            />
+            <a href={project.image} target="_blank" rel="noopener noreferrer">
+              <Image
+                src={project.image}
+                alt={`${project.imageAlt} Opens full size.`}
+                width={1100}
+                height={1976}
+                sizes="(max-width: 799px) 100vw, 800px"
+                quality={85}
+              />
+            </a>
             <figcaption>{project.imageCaption}</figcaption>
           </figure>
         )}

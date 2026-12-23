@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
@@ -84,7 +85,18 @@ export default function NotebooksPage() {
                           />
                         </div>
                       )}
-                      <h3>{entry.name}</h3>
+                      <h3>
+                        {entry.name.split('_').map((part, index) => (
+                          <Fragment key={index}>
+                            {index > 0 && (
+                              <>
+                                _<wbr />
+                              </>
+                            )}
+                            {part}
+                          </Fragment>
+                        ))}
+                      </h3>
                       <p>{entry.description}</p>
                       <p className="project-stack">{entry.tools}</p>
                       <a

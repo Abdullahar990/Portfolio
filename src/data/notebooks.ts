@@ -102,7 +102,7 @@ export const notebookGroups = [
       {
         name: 'Color_Detection',
         description:
-          'Masks yellow in a webcam feed using HSV ranges and draws a box around the matching area.',
+          'Masks yellow in a webcam feed using HSV ranges and draws a box from the matching area.',
         tools: 'Python, OpenCV, Pillow',
       },
       {
