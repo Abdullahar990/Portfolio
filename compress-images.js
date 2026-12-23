@@ -9,15 +9,7 @@ if (!process.env.TINIFY_API_KEY) {
 
 const tinify = require('tinify');
 tinify.key = process.env.TINIFY_API_KEY;
-const images = [
-  'Hotel.jpg',
-  'Spare.jpg',
-  'Traffic.jpg',
-  'DPA.jpg',
-  'GS.jpg',
-  'Deep_learning_AI.png',
-  'profile_pic.jpeg',
-];
+const images = ['GS.jpg', 'Deep_learning_AI.png', 'profile_pic.jpeg'];
 const publicDir = path.join(__dirname, 'public');
 // Keep the originals intact. Review optimized copies before replacing any asset.
 const outputDir = path.join(__dirname, 'test-results', 'optimized-images');

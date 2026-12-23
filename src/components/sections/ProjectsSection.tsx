@@ -91,7 +91,7 @@ export default function ProjectsSection() {
                 {project.image ? (
                   <Image
                     src={project.image}
-                    alt={`${project.title} project illustration`}
+                    alt={`${project.title} preview`}
                     fill
                     sizes="(max-width: 600px) 100vw, 220px"
                     className="project-image"

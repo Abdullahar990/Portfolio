@@ -28,14 +28,14 @@ export const projectsData = [
     overview:
       'Guardian Sense was a team project. The Flutter app reads the phone’s accelerometer, gyroscope and GPS speed, runs an LSTM autoencoder and an Isolation Forest as ONNX models on the phone, and writes an incident with its location to Supabase. Admin, hospital and police portals built with Next.js, with a Node.js API, are used to view and manage incidents.',
     scope:
-      'The repository’s saved report gives accuracy / F1 of 0.803 / 0.626 on the controlled test, 0.527 / 0.670 on the general controlled test, 0.441 / 0.351 on the uncontrolled test and 0.998 / 0.992 on the labelled IMU set. It is not ready for real use. The normal rows of the labelled set were also used in training, and the score weights and threshold were chosen on each test set, so these are not independent results. The web demo uses made-up data and is not connected to emergency services, and the phone app is not connected to the demo.',
+      'The repository’s saved report gives accuracy / F1 of 0.803 / 0.626 on the controlled test, 0.527 / 0.670 on the general controlled test, 0.441 / 0.351 on the uncontrolled test and 0.998 / 0.992 on the labelled IMU set. It is not ready for real use. The normal rows of the labelled set were also used in training, the score weights and threshold were chosen on each test set, and the crash labels of the controlled test were calculated from the same sensor signals. So these are not independent results. The web demo uses made-up data and is not connected to emergency services, and the phone app is not connected to the demo.',
     nextIteration:
       'Test on data kept out of training, fix the threshold before testing, evaluate the same decision rule that the phone uses, and reduce false alarms on uncontrolled driving.',
     metrics: [
-      { label: 'Accuracy / F1, labelled IMU set', value: '0.998 / 0.992' },
       { label: 'Accuracy / F1, controlled test', value: '0.803 / 0.626' },
-      { label: 'Accuracy / F1, uncontrolled test', value: '0.441 / 0.351' },
       { label: 'Accuracy / F1, general controlled', value: '0.527 / 0.670' },
+      { label: 'Accuracy / F1, uncontrolled test', value: '0.441 / 0.351' },
+      { label: 'Accuracy / F1, labelled set (partly trained on)', value: '0.998 / 0.992' },
     ],
     tech: ['Flutter', 'ONNX', 'TensorFlow', 'Python', 'Next.js', 'Node.js', 'Supabase'],
     architectureDetails: [
@@ -99,7 +99,7 @@ export const projectsData = [
     overview:
       'This is a browser port of a Flask app, which is kept in legacy-flask/. YOLOv8n is exported to ONNX and run with ONNX Runtime Web, through WebGPU when it is available and on the processor otherwise. A small tracker follows each box between frames, and a line counter records vehicles moving in or out.',
     scope:
-      'On the bundled 14-second clip the counts match those from Ultralytics’ ByteTrack in Python: 3 cars and 1 truck in, 1 car out. No accuracy has been measured. The tracker is simpler than ByteTrack, so vehicles that hide each other can swap identities. Only the first 60 seconds of a video are analysed.',
+      'On the bundled 14-second clip the counts match those from the original Python version: 3 cars and 1 truck in, 1 car out. No accuracy has been measured. The tracker is simpler than the one in Python, so vehicles that hide each other can swap identities. Only the first 60 seconds of a video are analysed.',
     nextIteration:
       'Label several videos, measure counting accuracy by vehicle class and handle vehicles that hide each other.',
     metrics: [
@@ -123,7 +123,7 @@ export const projectsData = [
       {
         title: 'Check against Python',
         description:
-          'A test replays saved detections and expects the same counts that ByteTrack gave on the sample clip.',
+          'A test replays saved detections and expects the same counts that the Python tracker gave on the sample clip.',
       },
     ],
     stages: [
@@ -131,7 +131,7 @@ export const projectsData = [
         step: '01',
         tag: 'VIDEO INPUT',
         title: 'Read frames',
-        desc: 'The page takes the sample clip or your own video and analyses every second frame of a 25 fps video.',
+        desc: 'The page takes the sample clip or your own video and analyses one frame every 0.08 seconds.',
       },
       {
         step: '02',
@@ -641,7 +641,7 @@ export const projectsData = [
         step: '04',
         tag: 'CLOSE',
         title: 'Watch the timer',
-        desc: 'Results are visible until the 5-minute timer closes the poll.',
+        desc: 'A 5-minute timer closes the poll. The results stay visible.',
       },
     ],
   },
