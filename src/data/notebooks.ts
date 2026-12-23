@@ -28,7 +28,7 @@ export const notebookGroups = [
       {
         name: 'Deep_Neural_network',
         description:
-          'A neural network written from scratch with layers of 2, 20, 7, 5 and 1 units, trained on the make_moons data.',
+          'A neural network written from scratch with layers of 2, 20, 7, 5 and 1 units. In the saved run the cost stays at 0.6931, so it did not learn.',
         tools: 'Python, NumPy, Scikit-learn',
       },
       {
