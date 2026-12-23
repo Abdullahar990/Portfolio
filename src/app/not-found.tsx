@@ -5,7 +5,8 @@ export default function NotFound() {
   return (
     <main className="not-found shell">
       <Link className="case-wordmark" href="/" aria-label="ma. — Muhammad Abdullah home">
-        ma<span>.</span>
+        ma
+        <span aria-hidden="true" />
       </Link>
       <p className="eyebrow">404 / Page not found</p>
       <h1>This page took a different path.</h1>

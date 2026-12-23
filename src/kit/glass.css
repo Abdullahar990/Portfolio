@@ -1,0 +1,138 @@
+/* glass-kit 1.2.0. Master copy: ui-kit/glass.css. An app changes only the "Per app" tokens. */
+/* ===== GLASS KIT: TOKENS =====
+   Copy this block into each app. An app changes only the values under "Per app". */
+:root {
+  /* Per app */
+  --accent: #a84429;
+  --accent-ink: #f3f2ed;
+
+  --bg: #f3f2ed;
+  --surface: #e8e8df;
+  --surface-2: #e4e3da;
+  --ink: #242922;
+  --ink-2: #5c6356;
+  --line: #d0d3c8;
+
+  /* Tint floors: 0.60 light, 0.72 dark. At these values --ink keeps 4.5:1 or better over any
+     backdrop, pressed states included. Never go lower, and never put --ink-2 or --accent text on glass. */
+  --glass-tint: rgb(255 255 255 / 0.6);
+  --glass-solid: #f8fafb;
+  --glass-blur: 14px;
+  --glass-sat: 1.7;
+  --glass-edge-hi: rgb(255 255 255 / 0.95);
+  --glass-edge-lo: rgb(255 255 255 / 0.35);
+  --glass-rim: rgb(13 19 23 / 0.1);
+  --glass-shadow: 0 1px 2px rgb(8 20 30 / 0.1), 0 12px 32px -8px rgb(8 20 30 / 0.28);
+  --glass-press: rgb(13 19 23 / 0.09);
+  --thumb: #ffffff;
+  --thumb-edge: rgb(13 19 23 / 0.06);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d1317' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  /* Concentric corners: inner radius = outer radius - padding */
+  --r-sheet: 34px;
+  --r-card: 24px;
+  --r-control: 14px;
+  --pill: 999px;
+
+  --font: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --spring: linear(
+    0,
+    0.009,
+    0.037 2.1%,
+    0.153 4.6%,
+    0.578 11.8%,
+    0.77 16%,
+    0.911 20.7%,
+    1.003 26.2%,
+    1.043 31.2%,
+    1.052 36.6%,
+    1.012 56%,
+    0.998 71%,
+    1
+  );
+  --fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --accent: #6cc6e6;
+  --accent-ink: #04202c;
+  --bg: #0b1014;
+  --surface: #161d23;
+  --surface-2: #232c34;
+  --ink: #f1f5f7;
+  --ink-2: #a9b6bf;
+  --line: rgb(255 255 255 / 0.14);
+  --glass-tint: rgb(18 25 31 / 0.72);
+  --glass-solid: #1b242b;
+  --glass-edge-hi: rgb(255 255 255 / 0.42);
+  --glass-edge-lo: rgb(255 255 255 / 0.12);
+  --glass-rim: rgb(0 0 0 / 0.45);
+  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -8px rgb(0 0 0 / 0.6);
+  --glass-press: rgb(255 255 255 / 0.1);
+  --thumb: #5a6b79;
+  --thumb-edge: rgb(255 255 255 / 0.34);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1f5f7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+/* ===== GLASS KIT: MATERIAL =====
+   For things that float above content: bars, menus, sheets, controls on photos.
+   Never on cards, tables, forms or page sections, and never glass inside glass. */
+.glass {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow:
+    0 0 0 0.5px var(--glass-rim),
+    var(--glass-shadow);
+}
+/* The lit edge: bright where light lands (top left), a weaker return at bottom right */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1.25px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    var(--glass-edge-hi),
+    var(--glass-edge-lo) 28%,
+    transparent 48%,
+    transparent 58%,
+    var(--glass-edge-lo) 78%,
+    var(--glass-edge-hi)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass-solid);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass {
+    background: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none !important;
+    box-shadow: 0 0 0 1px var(--ink-2);
+  }
+  .glass::before {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .glass {
+    border: 1px solid CanvasText;
+  }
+}

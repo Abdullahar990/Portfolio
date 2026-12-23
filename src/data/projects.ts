@@ -1,95 +1,21 @@
 export const projectsData = [
   {
-    slug: 'guardiansense',
-    title: 'Guardian Sense',
-    subtitle: 'Phone-based accident detection and three response portals',
-    category: 'Applied AI & Mobile',
-    year: '2026',
-    featured: true,
-    image: '/GS.jpg',
-    figure: {
-      src: '/guardiansense-results.png',
-      width: 1600,
-      height: 296,
-      alt: 'Four bar charts of accuracy, precision, recall, F1, AUC-ROC and average precision. Scores are near 1 on the labelled IMU set and much lower on the other three tests, lowest on the uncontrolled test.',
-      caption:
-        'The repository’s saved evaluation report. From left: controlled test, general controlled test, uncontrolled test and labelled IMU set.',
-    },
-    github: 'https://github.com/Abdullahar990/GuardianSense',
-    sourceLabel: 'View repository',
-    live: [
-      { label: 'Admin portal', url: 'https://abdullah-guardiansense-admin.vercel.app' },
-      { label: 'Hospital portal', url: 'https://abdullah-guardiansense-hospital.vercel.app' },
-      { label: 'Police portal', url: 'https://abdullah-guardiansense-police.vercel.app' },
-    ],
-    summary:
-      'A team project: a Flutter app that looks for crash-like motion with on-device machine learning, plus admin, hospital and police web portals. Test results are strong on one labelled set and weak on uncontrolled driving.',
-    overviewTitle: 'Detect an incident close to the source.',
-    overview:
-      'Guardian Sense was a team project. The Flutter app reads the phone’s accelerometer, gyroscope and GPS speed, runs an LSTM autoencoder and an Isolation Forest as ONNX models on the phone, and writes an incident with its location to Supabase. Admin, hospital and police portals built with Next.js, with a Node.js API, are used to view and manage incidents.',
-    scope:
-      'The repository’s saved report gives accuracy / F1 of 0.803 / 0.626 on the controlled test, 0.527 / 0.670 on the general controlled test, 0.441 / 0.351 on the uncontrolled test and 0.998 / 0.992 on the labelled IMU set. It is not ready for real use. The normal rows of the labelled set were also used in training, the score weights and threshold were chosen on each test set, and the crash labels of the controlled test were calculated from the same sensor signals. So these are not independent results. The web demo uses made-up data and is not connected to emergency services, and the phone app is not connected to the demo.',
-    nextIteration:
-      'Test on data kept out of training, fix the threshold before testing, evaluate the same decision rule that the phone uses, and reduce false alarms on uncontrolled driving.',
-    metrics: [
-      { label: 'Accuracy / F1, controlled test', value: '0.803 / 0.626' },
-      { label: 'Accuracy / F1, general controlled', value: '0.527 / 0.670' },
-      { label: 'Accuracy / F1, uncontrolled test', value: '0.441 / 0.351' },
-      { label: 'Accuracy / F1, labelled set (partly trained on)', value: '0.998 / 0.992' },
-    ],
-    tech: ['Flutter', 'ONNX', 'TensorFlow', 'Python', 'Next.js', 'Node.js', 'Supabase'],
-    architectureDetails: [
-      {
-        title: 'Keep inference on the device',
-        description:
-          'The Python-trained models are exported to ONNX, so the Flutter app can score motion data without sending every reading to a server.',
-      },
-      {
-        title: 'Require both models to agree',
-        description:
-          'The app raises an incident only when the Isolation Forest marks the reading as unusual and the LSTM reconstruction error is above its threshold.',
-      },
-      {
-        title: 'Separate response workflows',
-        description:
-          'Admin, hospital and police portals share incident data through Supabase and a Node.js API, and each shows what its users need.',
-      },
-    ],
-    stages: [
-      {
-        step: '01',
-        tag: 'SENSOR INPUT',
-        title: 'Accelerometer & gyroscope data',
-        desc: 'Once a second the app turns the latest sensor readings and GPS speed into 28 features. It skips detection below 5 km/h.',
-      },
-      {
-        step: '02',
-        tag: 'LOCAL INFERENCE',
-        title: 'LSTM autoencoder via ONNX',
-        desc: 'The model reconstructs a window of 15 rows. A larger difference between input and reconstruction means the motion is further from what it learned as normal.',
-      },
-      {
-        step: '03',
-        tag: 'ANOMALY DETECTION',
-        title: 'Isolation Forest check',
-        desc: 'A second model scores the newest row. Both models have to flag it before the app raises an incident.',
-      },
-      {
-        step: '04',
-        tag: 'CONNECTED RESPONSE',
-        title: 'Incident records & response portals',
-        desc: 'The app writes the incident and location to Supabase. The portals let responders view incidents and manage their status.',
-      },
-    ],
-  },
-  {
     slug: 'vehicle-counter',
+    shots: {
+      desktop:
+        'Vehicle Counter: a motorway video with a counting line across it and a count of vehicles in and out.',
+      phone:
+        'Vehicle Counter on a phone: the motorway video with its counting line, above or below its controls.',
+    },
+    featured: {
+      line: 'Vehicle counting that runs in your browser.',
+      description:
+        'YOLOv8n finds vehicles and counts those that cross a line in a video. A video you choose never leaves your device. No accuracy has been measured.',
+    },
     title: 'Vehicle Counter',
     subtitle: 'Vehicle detection and line counting in the browser',
     category: 'Computer Vision & Web',
     year: '2025',
-    featured: false,
-    image: '/vehicle-counter.jpg',
     github: 'https://github.com/Abdullahar990/vehicle_counter_app',
     sourceLabel: 'View repository',
     live: [{ label: 'Live demo', url: 'https://abdullah-vehicle-counter.vercel.app' }],
@@ -155,12 +81,20 @@ export const projectsData = [
   },
   {
     slug: 'check-inn',
+    shots: {
+      desktop:
+        'Check INN: a photo with the heading Pick a city, book a room, above a search for place and dates.',
+      phone: 'Check INN on a phone: the same heading and the search for place and dates.',
+    },
+    featured: {
+      line: 'Hotel booking where the database blocks double booking.',
+      description:
+        'Guests book and cancel stays and owners manage hotels, built with Next.js and Supabase. The hotels are made up and there are no real payments.',
+    },
     title: 'Check INN, Chill Out',
     subtitle: 'A hotel booking demo with guest and owner accounts',
     category: 'Full-Stack Web',
     year: '2025',
-    featured: false,
-    image: '/check-inn-app.jpg',
     github: 'https://github.com/Abdullahar990/check-inn-chill-out',
     sourceLabel: 'View repository',
     live: [{ label: 'Live demo', url: 'https://abdullah-check-inn.vercel.app' }],
@@ -178,7 +112,7 @@ export const projectsData = [
       { label: 'Double booking', value: 'Blocked by constraint' },
       { label: 'Demo accounts', value: 'Deleted after 24 h' },
     ],
-    tech: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'CSS Modules'],
+    tech: ['Next.js', 'React', 'Supabase', 'PostgreSQL'],
     architectureDetails: [
       {
         title: 'Put access rules in the database',
@@ -223,13 +157,174 @@ export const projectsData = [
     ],
   },
   {
+    slug: 'guardiansense',
+    shots: {
+      desktop:
+        'GuardianSense hospital portal with made-up data: a demo notice, navigation and incidents with their status.',
+      phone: 'GuardianSense hospital portal on a phone, with made-up incidents and their status.',
+    },
+    title: 'Guardian Sense',
+    subtitle: 'Phone-based accident detection and three response portals',
+    category: 'Applied AI & Mobile',
+    year: '2026',
+    figure: {
+      src: '/guardiansense-results.png',
+      width: 1600,
+      height: 296,
+      alt: 'Four bar charts of accuracy, precision, recall, F1, AUC-ROC and average precision. Scores are near 1 on the labelled IMU set and much lower on the other three tests, lowest on the uncontrolled test.',
+      caption:
+        'The repository’s saved evaluation report. From left: controlled test, general controlled test, uncontrolled test and labelled IMU set.',
+    },
+    github: 'https://github.com/Abdullahar990/GuardianSense',
+    sourceLabel: 'View repository',
+    live: [
+      { label: 'Admin portal', url: 'https://abdullah-guardiansense-admin.vercel.app' },
+      { label: 'Hospital portal', url: 'https://abdullah-guardiansense-hospital.vercel.app' },
+      { label: 'Police portal', url: 'https://abdullah-guardiansense-police.vercel.app' },
+    ],
+    summary:
+      'A full-stack team project and prototype: a Flutter app that looks for crash-like motion with on-device machine learning, plus admin, hospital and police web portals. Test results are strong on one labelled set and weak on uncontrolled driving.',
+    overviewTitle: 'Detect an incident close to the source.',
+    overview:
+      'Guardian Sense was a team project. The Flutter app reads the phone’s accelerometer, gyroscope and GPS speed, runs an LSTM autoencoder and an Isolation Forest as ONNX models on the phone, and writes an incident with its location to Supabase. Admin, hospital and police portals built with Next.js, with a Node.js API, are used to view and manage incidents.',
+    scope:
+      'The repository’s saved report gives accuracy / F1 of 0.803 / 0.626 on the controlled test, 0.527 / 0.670 on the general controlled test, 0.441 / 0.351 on the uncontrolled test and 0.998 / 0.992 on the labelled IMU set. It is not ready for real use. The normal rows of the labelled set were also used in training, the score weights and threshold were chosen on each test set, and the crash labels of the controlled test were calculated from the same sensor signals. So these are not independent results. The web demo uses made-up data and is not connected to emergency services, and the phone app is not connected to the demo.',
+    nextIteration:
+      'Test on data kept out of training, fix the threshold before testing, evaluate the same decision rule that the phone uses, and reduce false alarms on uncontrolled driving.',
+    metrics: [
+      { label: 'Accuracy / F1, controlled test', value: '0.803 / 0.626' },
+      { label: 'Accuracy / F1, general controlled', value: '0.527 / 0.670' },
+      { label: 'Accuracy / F1, uncontrolled test', value: '0.441 / 0.351' },
+      { label: 'Accuracy / F1, labelled set (partly trained on)', value: '0.998 / 0.992' },
+    ],
+    tech: ['Flutter', 'ONNX', 'TensorFlow', 'Python', 'Next.js', 'Node.js', 'Supabase'],
+    architectureDetails: [
+      {
+        title: 'Keep inference on the device',
+        description:
+          'The Python-trained models are exported to ONNX, so the Flutter app can score motion data without sending every reading to a server.',
+      },
+      {
+        title: 'Require both models to agree',
+        description:
+          'The app raises an incident only when the Isolation Forest marks the reading as unusual and the LSTM reconstruction error is above its threshold.',
+      },
+      {
+        title: 'Separate response workflows',
+        description:
+          'Admin, hospital and police portals share incident data through Supabase and a Node.js API, and each shows what its users need.',
+      },
+    ],
+    stages: [
+      {
+        step: '01',
+        tag: 'SENSOR INPUT',
+        title: 'Accelerometer & gyroscope data',
+        desc: 'Once a second the app turns the latest sensor readings and GPS speed into 28 features. It skips detection below 5 km/h.',
+      },
+      {
+        step: '02',
+        tag: 'LOCAL INFERENCE',
+        title: 'LSTM autoencoder via ONNX',
+        desc: 'The model reconstructs a window of 15 rows. A larger difference between input and reconstruction means the motion is further from what it learned as normal.',
+      },
+      {
+        step: '03',
+        tag: 'ANOMALY DETECTION',
+        title: 'Isolation Forest check',
+        desc: 'A second model scores the newest row. Both models have to flag it before the app raises an incident.',
+      },
+      {
+        step: '04',
+        tag: 'CONNECTED RESPONSE',
+        title: 'Incident records & response portals',
+        desc: 'The app writes the incident and location to Supabase. The portals let responders view incidents and manage their status.',
+      },
+    ],
+  },
+  {
+    slug: 'health-appointments',
+    shots: {
+      desktop:
+        'Clinic booking demo: a notice that it is not a real health service, above the way into booking with made-up doctors.',
+      phone: 'The clinic booking demo on a phone, with the same notice above the way into booking.',
+    },
+    title: 'Health Appointments',
+    subtitle: 'A clinic booking demo with a private clinic per visitor',
+    category: 'Full-Stack Web',
+    year: '2025',
+    github: 'https://github.com/Abdullahar990/Health_management_App',
+    sourceLabel: 'View repository',
+    live: [{ label: 'Live demo', url: 'https://abdullah-health-demo.vercel.app' }],
+    summary:
+      'A clinic appointment demo built with Next.js and Supabase. Each visitor gets a private clinic with made-up doctors and patients, and can act as patient and admin.',
+    overviewTitle: 'Rebuild a booking app so it can be tried safely.',
+    overview:
+      'The earlier version used MySQL, stored passwords in plain text and had API routes that never loaded. It now uses Supabase with no passwords. A visitor picks a doctor, a day and a time, then gives a name to get a private demo clinic with the visit booked in it, and can manage doctors as the admin. A unique constraint allows one appointment per doctor, date and time.',
+    scope:
+      'This is a student demo, not a health service: do not enter real health information. Accounts and their clinics are deleted after 24 hours. It sends no email or SMS messages. The database counts days in UTC.',
+    nextIteration: 'Handle each visitor’s time zone when checking dates.',
+    metrics: [
+      { label: 'Database', value: 'Supabase Postgres' },
+      { label: 'Double booking', value: 'Unique constraint' },
+      { label: 'Demo clinic', value: 'Private per visitor' },
+      { label: 'Slot length', value: '30 minutes' },
+    ],
+    tech: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'Row Level Security'],
+    architectureDetails: [
+      {
+        title: 'Separate visitors',
+        description: 'Row level security limits every row to the account that owns it.',
+      },
+      {
+        title: 'Change appointments through functions',
+        description: 'Booking, rescheduling and check-in go through database functions.',
+      },
+      {
+        title: 'Block double booking',
+        description:
+          'A unique constraint on doctor, date and time rejects a second booking for the same slot.',
+      },
+    ],
+    stages: [
+      {
+        step: '01',
+        tag: 'DOCTOR & TIME',
+        title: 'Choose a doctor and a time',
+        desc: 'Patients pick a doctor, a day and a half-hour slot, filtering by specialization if they like.',
+      },
+      {
+        step: '02',
+        tag: 'BOOKING',
+        title: 'Give a name and book',
+        desc: 'The name creates a temporary account with a private clinic of made-up doctors and patients, with the visit booked in it.',
+      },
+      {
+        step: '03',
+        tag: 'CHANGES',
+        title: 'Reschedule, check in or cancel',
+        desc: 'Patients manage their appointments and read notifications.',
+      },
+      {
+        step: '04',
+        tag: 'ADMIN',
+        title: 'Manage the clinic',
+        desc: 'The admin view lists patients, edits doctors and deletes appointments.',
+      },
+    ],
+  },
+  {
     slug: 'spare-parts',
+    shots: {
+      desktop:
+        'Spare Parts: a table of made-up car parts with price and stock, behind a card with a Start demo button.',
+      phone:
+        'Spare Parts on a phone: the list of made-up parts and the card with the Start demo button.',
+    },
     title: 'Spare Parts Management',
     subtitle: 'An inventory app ported from PHP to Next.js and Supabase',
     category: 'Full-Stack Systems & SQL',
     year: '2024',
-    featured: false,
-    image: '/spare-parts-app.jpg',
     github: 'https://github.com/Abdullahar990/Spare-Parts-Management-System',
     sourceLabel: 'View repository',
     live: [{ label: 'Live demo', url: 'https://abdullah-spare-parts.vercel.app' }],
@@ -237,7 +332,7 @@ export const projectsData = [
       'A port of a PHP and MySQL inventory app to Next.js and Supabase. Each visitor gets a private copy of made-up products and suppliers to edit.',
     overviewTitle: 'Move the app and close its old holes.',
     overview:
-      'The original PHP and MySQL application is kept in legacy-php/. The port manages products and suppliers in Supabase Postgres. Starting the demo creates an anonymous account with its own sample data, and row level security keeps each visitor’s rows separate. The dashboard shows counts, low stock, total stock value and a stock chart.',
+      'The original PHP and MySQL application is kept in legacy-php/. The port manages products and suppliers in Supabase Postgres. Starting the demo creates an anonymous account with its own sample data, and row level security keeps each visitor’s rows separate. The overview shows what is out or low, total stock value, products per supplier and a stock chart.',
     scope:
       'This is a demo with made-up data, deleted after 24 hours. The old login checked only the password and delete.php put the table name into SQL; both are gone. The Users page and image upload were not ported.',
     nextIteration: 'Add a history of stock movements.',
@@ -279,9 +374,9 @@ export const projectsData = [
       },
       {
         step: '03',
-        tag: 'DASHBOARD',
+        tag: 'OVERVIEW',
         title: 'See stock at a glance',
-        desc: 'Counts, low stock, total stock value and a chart summarise the data.',
+        desc: 'Out and low stock, total stock value, products per supplier and a chart summarise the data.',
       },
       {
         step: '04',
@@ -292,81 +387,16 @@ export const projectsData = [
     ],
   },
   {
-    slug: 'health-appointments',
-    title: 'Health Appointments',
-    subtitle: 'A clinic booking demo with a private clinic per visitor',
-    category: 'Full-Stack Web',
-    year: '2025',
-    featured: false,
-    image: '/health-appointments.png',
-    github: 'https://github.com/Abdullahar990/Health_management_App',
-    sourceLabel: 'View repository',
-    live: [{ label: 'Live demo', url: 'https://abdullah-health-demo.vercel.app' }],
-    summary:
-      'A clinic appointment demo built with Next.js and Supabase. Each visitor gets a private clinic with made-up doctors and patients, and can act as patient and admin.',
-    overviewTitle: 'Rebuild a booking app so it can be tried safely.',
-    overview:
-      'The earlier version used MySQL, stored passwords in plain text and had API routes that never loaded. It now uses Supabase with no passwords. A visitor enters a name, gets a private demo clinic, books and reschedules appointments, and manages doctors as the admin. A unique constraint allows one appointment per doctor, date and time.',
-    scope:
-      'This is a student demo, not a health service: do not enter real health information. Accounts and their clinics are deleted after 24 hours. It sends no email or SMS messages. The database counts days in UTC.',
-    nextIteration: 'Handle each visitor’s time zone when checking dates.',
-    metrics: [
-      { label: 'Database', value: 'Supabase Postgres' },
-      { label: 'Double booking', value: 'Unique constraint' },
-      { label: 'Demo clinic', value: 'Private per visitor' },
-      { label: 'Slot length', value: '30 minutes' },
-    ],
-    tech: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'Row Level Security'],
-    architectureDetails: [
-      {
-        title: 'Separate visitors',
-        description: 'Row level security limits every row to the account that owns it.',
-      },
-      {
-        title: 'Change appointments through functions',
-        description: 'Booking, rescheduling and check-in go through database functions.',
-      },
-      {
-        title: 'Block double booking',
-        description:
-          'A unique constraint on doctor, date and time rejects a second booking for the same slot.',
-      },
-    ],
-    stages: [
-      {
-        step: '01',
-        tag: 'START',
-        title: 'Get a private clinic',
-        desc: 'Entering a name creates a temporary account with made-up doctors and patients.',
-      },
-      {
-        step: '02',
-        tag: 'BOOKING',
-        title: 'Find a doctor and book',
-        desc: 'Patients search doctors and pick a half-hour slot.',
-      },
-      {
-        step: '03',
-        tag: 'CHANGES',
-        title: 'Reschedule, check in or cancel',
-        desc: 'Patients manage their appointments and read notifications.',
-      },
-      {
-        step: '04',
-        tag: 'ADMIN',
-        title: 'Manage the clinic',
-        desc: 'The admin view lists patients, edits doctors and deletes appointments.',
-      },
-    ],
-  },
-  {
     slug: 'disease-prediction',
+    shots: {
+      desktop:
+        'Symptom classifier: symptoms to tick in groups, three of them chosen, and a button that finds the closest match.',
+      phone: 'The symptom classifier on a phone, with chosen symptoms in a bar at the bottom.',
+    },
     title: 'Disease Prediction System',
     subtitle: 'A symptom classification demo with KNN and Flask',
     category: 'Machine Learning & Flask',
     year: '2025',
-    featured: false,
-    image: '/disease-app.jpg',
     github: 'https://github.com/Abdullahar990/Disease-Prediction-App',
     sourceLabel: 'View repository',
     live: [{ label: 'Live demo', url: 'https://abdullah-disease-demo.vercel.app' }],
@@ -431,12 +461,81 @@ export const projectsData = [
     ],
   },
   {
+    slug: 'campus-polls',
+    shots: {
+      desktop: 'Campus Polls: the polling page of the demo, with its polls and controls.',
+      phone: 'Campus Polls on a phone: the polling page of the demo.',
+    },
+    title: 'Campus Polls',
+    subtitle: 'A React polling demo that runs in the browser',
+    category: 'Frontend Engineering',
+    year: '2026',
+    github: 'https://github.com/Abdullahar990/Poll-Creation-App',
+    sourceLabel: 'View repository',
+    live: [{ label: 'Live demo', url: 'https://abdullah-polls.vercel.app' }],
+    summary:
+      'Create a poll with four options, vote once per poll and watch the results until a 5-minute timer closes it. Everything stays in your browser.',
+    overviewTitle: 'A polling flow with no server.',
+    overview:
+      'A React app with Redux Toolkit for state. Visitors can vote on the open poll as soon as the page loads, watch the results and create their own polls. Polls, votes and timers are saved in the browser.',
+    scope:
+      'There is no backend, so polls and votes are not shared with other people. One vote per poll is enforced per browser only, and clearing site data resets it.',
+    nextIteration: 'Add a backend so people can vote in the same poll.',
+    metrics: [
+      { label: 'State', value: 'Redux Toolkit' },
+      { label: 'Options per poll', value: '4' },
+      { label: 'Poll length', value: '5 minutes' },
+      { label: 'Backend', value: 'None' },
+    ],
+    tech: ['React', 'Redux Toolkit', 'JavaScript', 'localStorage'],
+    architectureDetails: [
+      {
+        title: 'Keep state in one store',
+        description: 'Redux Toolkit holds the polls and votes that the views read.',
+      },
+      {
+        title: 'Persist in the browser',
+        description: 'Saved data lets polls and timers survive a reload.',
+      },
+      {
+        title: 'State the limit',
+        description:
+          'The vote limit works per browser, which suits a demo and not a real election.',
+      },
+    ],
+    stages: [
+      {
+        step: '01',
+        tag: 'VOTE',
+        title: 'Vote once',
+        desc: 'No account is needed. The app accepts one vote per poll in each browser.',
+      },
+      {
+        step: '02',
+        tag: 'RESULTS',
+        title: 'Watch the results',
+        desc: 'After the vote, the bars show how each option is doing.',
+      },
+      {
+        step: '03',
+        tag: 'CREATE',
+        title: 'Write a poll',
+        desc: 'A poll has a question and four options.',
+      },
+      {
+        step: '04',
+        tag: 'CLOSE',
+        title: 'Watch the timer',
+        desc: 'A 5-minute timer closes the poll. Closed polls stay listed with their winner.',
+      },
+    ],
+  },
+  {
     slug: 'forest-segmentation',
     title: 'Forest Segmentation',
     subtitle: 'A U-Net comparison for marking forest pixels',
     category: 'Computer Vision & Deep Learning',
     year: '2025',
-    featured: false,
     image: '/forest-samples.jpg',
     figure: {
       src: '/forest-samples.jpg',
@@ -514,7 +613,6 @@ export const projectsData = [
     subtitle: 'Plate detection, tracking and OCR on video',
     category: 'Computer Vision & OCR',
     year: '2025',
-    featured: false,
     github: 'https://github.com/Abdullahar990/Lisence-Plate-Detection',
     sourceLabel: 'View repository',
     summary:
@@ -578,80 +676,11 @@ export const projectsData = [
     ],
   },
   {
-    slug: 'campus-polls',
-    title: 'Campus Polls',
-    subtitle: 'A React polling demo that runs in the browser',
-    category: 'Frontend Engineering',
-    year: '2026',
-    featured: false,
-    image: '/campus-polls.png',
-    github: 'https://github.com/Abdullahar990/Poll-Creation-App',
-    sourceLabel: 'View repository',
-    live: [{ label: 'Live demo', url: 'https://abdullah-polls.vercel.app' }],
-    summary:
-      'Create a poll with four options, vote once per poll and watch the results until a 5-minute timer closes it. Everything stays in your browser.',
-    overviewTitle: 'A polling flow with no server.',
-    overview:
-      'A React app with Redux Toolkit for state. Visitors continue as a guest, create polls, vote and watch results. Polls, votes and timers are saved in the browser.',
-    scope:
-      'There is no backend, so polls and votes are not shared with other people. One vote per poll is enforced per browser only, and clearing site data resets it.',
-    nextIteration: 'Add a backend so people can vote in the same poll.',
-    metrics: [
-      { label: 'State', value: 'Redux Toolkit' },
-      { label: 'Options per poll', value: '4' },
-      { label: 'Poll length', value: '5 minutes' },
-      { label: 'Backend', value: 'None' },
-    ],
-    tech: ['React', 'Redux Toolkit', 'JavaScript', 'localStorage'],
-    architectureDetails: [
-      {
-        title: 'Keep state in one store',
-        description: 'Redux Toolkit holds the polls and votes that the views read.',
-      },
-      {
-        title: 'Persist in the browser',
-        description: 'Saved data lets polls and timers survive a reload.',
-      },
-      {
-        title: 'State the limit',
-        description:
-          'The vote limit works per browser, which suits a demo and not a real election.',
-      },
-    ],
-    stages: [
-      {
-        step: '01',
-        tag: 'ENTRY',
-        title: 'Continue as guest',
-        desc: 'No account is needed to try the app.',
-      },
-      {
-        step: '02',
-        tag: 'CREATE',
-        title: 'Write a poll',
-        desc: 'A poll has a question and four options.',
-      },
-      {
-        step: '03',
-        tag: 'VOTE',
-        title: 'Vote once',
-        desc: 'The app accepts one vote per poll in each browser.',
-      },
-      {
-        step: '04',
-        tag: 'CLOSE',
-        title: 'Watch the timer',
-        desc: 'A 5-minute timer closes the poll. The results stay visible.',
-      },
-    ],
-  },
-  {
     slug: 'face-mask',
     title: 'Face Mask Detection',
     subtitle: 'A YOLOv8n model fine-tuned on three mask classes',
     category: 'Computer Vision & Object Detection',
     year: '2025',
-    featured: false,
     github: 'https://github.com/Abdullahar990/Face_mask_detection',
     sourceLabel: 'View repository',
     summary:

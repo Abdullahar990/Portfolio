@@ -5,9 +5,10 @@ import { projectsData } from '@/data/projects';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { covers } from '@/components/projects/ProjectCover';
 
+const leads = projectsData.filter((project) => project.featured);
+const others = projectsData.filter((project) => !project.featured);
+
 export default function ProjectsSection() {
-  const featured = projectsData.find((project) => project.featured) ?? projectsData[0];
-  const other = projectsData.filter((project) => project.slug !== featured.slug);
   return (
     <section id="projects" className="section shell">
       <SectionHeading number="01" label="Selected work" title="Ideas, put to work.">
@@ -16,84 +17,79 @@ export default function ProjectsSection() {
           your browser.
         </p>
       </SectionHeading>
-      <article className="featured-project">
-        <div className="featured-project-copy">
-          <p className="eyebrow">
-            <span className="status-dot" /> Featured case study / {featured.year}
-          </p>
-          <h3>
-            <Link href={`/projects/${featured.slug}`}>
-              {featured.title}
-              <ArrowUpRight size={32} aria-hidden="true" />
-            </Link>
-          </h3>
-          <p className="project-subtitle">
-            Accident detection on the phone, response portals on the web.
-          </p>
-          <p className="project-description">
-            A team project connecting phone sensors and on-device models to three response portals.
-            Results are weak on uncontrolled driving, so it is not ready for real use.
-          </p>
-          <dl className="project-metrics">
-            {featured.metrics.slice(0, 3).map((metric) => (
-              <div key={metric.label}>
-                <dt>{metric.label}</dt>
-                <dd>{metric.value}</dd>
+      {leads.map((project, index) => (
+        <article key={project.slug} className="featured-project">
+          <div className="featured-project-copy">
+            <p className="eyebrow">
+              <span className="status-dot" /> Featured project / {project.year}
+            </p>
+            <h3>
+              <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+            </h3>
+            <p className="project-subtitle">{project.featured!.line}</p>
+            <p className="project-description">{project.featured!.description}</p>
+            <dl className="project-metrics">
+              {project.metrics.slice(0, 3).map((metric) => (
+                <div key={metric.label}>
+                  <dt>{metric.label}</dt>
+                  <dd>{metric.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="project-bottom">
+              <span className="project-stack">{project.tech.slice(0, 4).join(' · ')}</span>
+              <div className="project-actions">
+                <a
+                  className="button button-dark"
+                  href={project.live![0].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Live demo of ${project.title}`}
+                >
+                  Live demo <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+                <Link className="text-link" href={`/projects/${project.slug}`}>
+                  Read the case study <ArrowRight size={17} aria-hidden="true" />
+                </Link>
               </div>
-            ))}
-          </dl>
-          <div className="project-bottom">
-            <span className="project-stack">Flutter · ONNX · Python · Next.js</span>
-            <Link className="text-link" href={`/projects/${featured.slug}`}>
-              Read the case study <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            {featured.live && (
-              <a
-                className="text-link"
-                href={featured.live[0].url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Live demo of ${featured.title}`}
-              >
-                Live demo <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            )}
+            </div>
           </div>
-        </div>
-        <Link className="featured-project-image" href={`/projects/${featured.slug}`}>
-          <div className="project-image-header">
-            <span>Guardian Sense</span>
-            <span>Mobile + machine learning ↗</span>
-          </div>
-          <Image
-            src={featured.image!}
-            alt="An ambulance representing Guardian Sense’s emergency response system"
-            fill
-            sizes="(max-width: 800px) 100vw, 48vw"
-            className="project-image"
-            loading="eager"
-            quality={85}
-          />
-          <span className="image-caption">FROM SENSOR DATA TO INCIDENT RECORD</span>
-        </Link>
-      </article>
+          <Link className="featured-project-image" href={`/projects/${project.slug}`}>
+            <span className="featured-shot">
+              <Image
+                src={`/shots/${project.slug}.webp`}
+                alt={project.shots!.desktop}
+                width={1600}
+                height={1000}
+                sizes="(max-width: 799px) calc(100vw - 80px), (max-width: 1279px) 48vw, 580px"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                quality={85}
+              />
+              <span className="image-chip glass">{project.category}</span>
+            </span>
+          </Link>
+        </article>
+      ))}
       <div className="project-list">
-        {other.map((project, index) => {
+        {others.map((project, index) => {
           const Icon = covers[project.slug as keyof typeof covers].Icon;
+          const picture = project.shots ? `/shots/${project.slug}.webp` : project.image;
           return (
             <article key={project.slug} className="project-row">
-              <span className="project-index eyebrow">{String(index + 2).padStart(2, '0')}</span>
+              <span className="project-index eyebrow">
+                {String(index + leads.length + 1).padStart(2, '0')}
+              </span>
               <Link
                 href={`/projects/${project.slug}`}
                 className={`project-thumbnail project-thumbnail-${index}`}
                 aria-label={`View ${project.title}`}
               >
-                {project.image ? (
+                {picture ? (
                   <Image
-                    src={project.image}
-                    alt={`${project.title} preview`}
+                    src={picture}
+                    alt={project.shots?.desktop ?? `${project.title} preview`}
                     fill
-                    sizes="(max-width: 600px) 100vw, 220px"
+                    sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 799px) 150px, (max-width: 1100px) 180px, 210px"
                     className="project-image"
                     quality={85}
                   />

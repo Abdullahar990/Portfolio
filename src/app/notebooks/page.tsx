@@ -21,6 +21,21 @@ export const metadata = pageMetadata({
 export default function NotebooksPage() {
   return (
     <>
+      <a className="skip-link" href="#notebook-list">
+        Skip to the list
+      </a>
+      <nav className="shell case-topbar glass" data-refract aria-label="Page navigation">
+        <Link href="/#projects">
+          <ArrowLeft size={15} aria-hidden="true" /> Selected work
+        </Link>
+        <Link className="case-wordmark" href="/" aria-label="ma. — Muhammad Abdullah home">
+          ma
+          <span aria-hidden="true" />
+        </Link>
+        <a href={site.github} target="_blank" rel="noopener noreferrer">
+          GitHub <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </nav>
       <main id="home" className="case-page case-editorial notebooks-page">
         <JsonLd
           data={projectStructuredData(
@@ -34,21 +49,7 @@ export default function NotebooksPage() {
             '/notebooks',
           )}
         />
-        <a className="skip-link" href="#notebook-list">
-          Skip to the list
-        </a>
         <div className="shell">
-          <nav className="case-topbar" aria-label="Page navigation">
-            <Link href="/#projects">
-              <ArrowLeft size={15} aria-hidden="true" /> Selected work
-            </Link>
-            <Link className="case-wordmark" href="/" aria-label="ma. — Muhammad Abdullah home">
-              ma<span>.</span>
-            </Link>
-            <a href={site.github} target="_blank" rel="noopener noreferrer">
-              GitHub <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          </nav>
           <header className="case-intro">
             <div className="case-intro-copy">
               <p className="eyebrow">Smaller work</p>

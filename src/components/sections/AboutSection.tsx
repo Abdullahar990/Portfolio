@@ -16,7 +16,7 @@ export default function AboutSection() {
             className="portrait-image"
             quality={90}
           />
-          <figcaption>
+          <figcaption className="glass">
             Muhammad Abdullah <span>Lahore, Pakistan</span>
           </figcaption>
         </figure>

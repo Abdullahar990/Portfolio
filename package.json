@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src scripts *.json *.mjs",
     "format:check": "prettier --check src scripts *.json *.mjs",
+    "test:e2e": "playwright test",
     "test:browser": "node scripts/browser-smoke.mjs",
     "check:production": "node scripts/check-production.mjs",
     "check:site": "node scripts/check-site.mjs",
@@ -30,8 +31,10 @@
     "tinify": "^1.8.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@modelcontextprotocol/sdk": "^1.32.1",
     "@playwright/mcp": "^0.0.83",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^24.19.1",
     "@types/react": "^19.3.0",

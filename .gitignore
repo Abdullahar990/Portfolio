@@ -38,6 +38,7 @@ yarn-error.log*
 .playwright-mcp/
 test-results/
 playwright-report/
+.lighthouseci/
 
 # vercel
 .vercel

@@ -4,3 +4,6 @@ package-lock.json
 public
 README.md
 docs
+src/kit
+tests/checks.mjs
+tests/playwright.base.mjs

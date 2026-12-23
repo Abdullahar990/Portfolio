@@ -49,8 +49,8 @@ export const covers = {
     heading: 'Every part. Accounted for.',
     input: 'Demo account',
     process: 'Products & suppliers',
-    output: 'Stock dashboard',
-    detail: 'Next.js → Supabase → inventory dashboard',
+    output: 'Stock overview',
+    detail: 'Next.js → Supabase → inventory overview',
   },
   'forest-segmentation': {
     Icon: Trees,

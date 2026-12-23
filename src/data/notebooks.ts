@@ -28,7 +28,7 @@ export const notebookGroups = [
       {
         name: 'Deep_Neural_network',
         description:
-          'A neural network written from scratch with layers of 2, 20, 7, 5 and 1 units. In the saved run the cost stays at 0.6931, so it did not learn.',
+          'A neural network written from scratch with layers of 2, 20, 7, 5 and 1 units. The saved run ends with a cost of 0.0001 and a training accuracy of 1.000 on synthetic data. There is no test set.',
         tools: 'Python, NumPy, Scikit-learn',
       },
       {
@@ -44,13 +44,14 @@ export const notebookGroups = [
     entries: [
       {
         name: 'Contours',
-        description: 'Thresholds a photo, finds contours and draws a bounding box around each one.',
+        description:
+          'Thresholds a photo of coins, finds the contours and draws a box around each one: 24 of 24.',
         tools: 'Python, OpenCV, Matplotlib',
         image: {
           src: '/notebooks/contours.png',
-          width: 552,
-          height: 381,
-          alt: 'A sunset sky with two lines of flying birds, each bird in a small green box, and one large green box around the dark hills below.',
+          width: 525,
+          height: 417,
+          alt: 'A grey photo of 24 coins, each inside its own green box.',
         },
       },
       {
@@ -59,10 +60,10 @@ export const notebookGroups = [
           'Compares Sobel gradients in each direction and their combined magnitude, then runs Canny edge detection.',
         tools: 'Python, OpenCV, NumPy',
         image: {
-          src: '/notebooks/sobel.jpg',
-          width: 1200,
-          height: 301,
-          alt: 'Four panels of a cat photo: the grayscale original, the horizontal Sobel gradient, the vertical Sobel gradient, and the combined magnitude showing edges as white lines on black.',
+          src: '/notebooks/sobel.png',
+          width: 1606,
+          height: 289,
+          alt: 'Four plots of a cat photo: the grey original, the horizontal Sobel gradient, the vertical Sobel gradient, and the combined magnitude with edges light on black.',
         },
       },
       {
@@ -73,18 +74,19 @@ export const notebookGroups = [
       {
         name: 'Feature_Matching',
         description:
-          'Matches ORB features between an image and its rotated copy using brute-force Hamming distance.',
+          'Matches ORB features between an image and its rotated copy using brute-force Hamming distance. It finds 496 matches.',
         tools: 'Python, OpenCV',
         image: {
           src: '/notebooks/feature-matching.png',
           width: 552,
-          height: 296,
-          alt: 'A grayscale cat photo beside its copy rotated 90 degrees, joined by many pale blue lines between matched keypoints.',
+          height: 346,
+          alt: 'A grey cat photo beside its copy rotated 90 degrees, joined by many pale blue lines between matched keypoints.',
         },
       },
       {
         name: 'SIFT_and_Orb_implementation',
-        description: 'Detects keypoints in an image with SIFT and with ORB and draws both results.',
+        description:
+          'Detects keypoints in an image with SIFT (561) and with ORB (496) and draws both results.',
         tools: 'Python, OpenCV',
       },
       {
@@ -118,7 +120,7 @@ export const notebookGroups = [
       {
         name: 'To-Do-List',
         description:
-          'A to-do list in plain JavaScript with priorities and countdowns, saved in the browser.',
+          'A to-do list in plain JavaScript with priorities and due dates in plain words, saved in the browser.',
         tools: 'HTML, CSS, JavaScript',
         live: 'https://abdullah-todo-list.vercel.app',
       },

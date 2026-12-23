@@ -21,8 +21,15 @@ export default function Navigation() {
 
   useEffect(() => {
     if (!open) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+    const keys = (event: KeyboardEvent) => {
+      if (event.key === 'Tab') {
+        // Focus stays on the button and the links of the open menu.
+        const items = [toggle.current!, ...menu.current!.querySelectorAll('a')];
+        const at = items.indexOf(document.activeElement as HTMLButtonElement);
+        const step = event.shiftKey ? -1 : 1;
+        event.preventDefault();
+        items[(at + step + items.length) % items.length].focus();
+      } else if (event.key === 'Escape') {
         setOpen(false);
         toggle.current?.focus();
       }
@@ -37,11 +44,11 @@ export default function Navigation() {
       )
         setOpen(false);
     };
-    window.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('keydown', keys);
     window.addEventListener('resize', resize);
     document.addEventListener('pointerdown', outside);
     return () => {
-      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('keydown', keys);
       window.removeEventListener('resize', resize);
       document.removeEventListener('pointerdown', outside);
     };
@@ -49,9 +56,10 @@ export default function Navigation() {
 
   return (
     <header className="site-header">
-      <nav className="shell nav-layout" aria-label="Main navigation">
+      <nav className="shell nav-layout glass" data-refract aria-label="Main navigation">
         <a className="wordmark" href="#home" aria-label="ma. — Muhammad Abdullah, home">
-          ma<span>.</span>
+          ma
+          <span aria-hidden="true" />
         </a>
         <span className="nav-role">
           Independent thinking.
@@ -93,26 +101,27 @@ export default function Navigation() {
             <a href="/resume.pdf">Résumé</a>
           </div>
         </noscript>
-        {open && (
-          <div ref={menu} id="mobile-navigation" className="mobile-navigation">
-            {links.map((link, index) => (
-              <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-                <span className="eyebrow">0{index + 1}</span>
-                {link.label}
-                <ArrowUpRight size={19} aria-hidden="true" />
-              </a>
-            ))}
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-            >
-              Download résumé <ArrowUpRight size={19} aria-hidden="true" />
-            </a>
-          </div>
-        )}
       </nav>
+      {/* A sibling of the bar: glass is never put inside glass. */}
+      {open && (
+        <div ref={menu} id="mobile-navigation" className="shell mobile-navigation glass">
+          {links.map((link, index) => (
+            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              <span className="eyebrow">0{index + 1}</span>
+              {link.label}
+              <ArrowUpRight size={19} aria-hidden="true" />
+            </a>
+          ))}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+          >
+            Download résumé <ArrowUpRight size={19} aria-hidden="true" />
+          </a>
+        </div>
+      )}
     </header>
   );
 }

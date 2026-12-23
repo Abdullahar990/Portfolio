@@ -12,8 +12,7 @@ export default function CertificationsSection() {
         <p className="eyebrow">Continuing to learn</p>
         <h2 id="certifications-title">Beyond the day job.</h2>
         <p>
-          DeepLearning.AI courses
-          <br />
+          DeepLearning.AI courses <br />
           through Coursera.
         </p>
       </div>

@@ -2,7 +2,7 @@
 
 An editorial portfolio for a full-stack AI developer in Lahore, built with Next.js App Router, React and strict TypeScript. The home page introduces the developer, selected work, experience, skills and course certificates. Ten case studies explain the projects through readable narratives and lightweight system diagrams.
 
-The site uses a warm paper, ink and rust palette, server-rendered reading content, responsive layouts and reduced-motion fallbacks. An original Three.js sculpture is progressively loaded on the home page. All animation tools used by the site are free; Motion Studio and subscription-based editing are not required.
+The site uses a warm paper, ink and rust palette, floating glass for the navigation and the small controls over images and the sculpture, server-rendered reading content, responsive layouts and reduced-motion fallbacks. An original Three.js sculpture is progressively loaded on the home page. All animation tools used by the site are free; Motion Studio and subscription-based editing are not required.
 
 ## Run locally
 
@@ -35,7 +35,15 @@ TEST_BASE_URL=http://localhost:3000 TEST_PRODUCTION=1 npm run test:browser
 TEST_BASE_URL=http://localhost:3000 npm run check:site
 ```
 
-The browser script uses the actual Playwright MCP server. It checks content, responsive layouts, keyboard interactions, architecture links, reduced motion and browser console errors. Verification artifacts go into the ignored `test-results/` directory.
+Browser tests run against the production build, on port 3500:
+
+```sh
+npm run build && npm run test:e2e
+```
+
+They cover journeys, layout from 320 to 1920 px, accessibility, contrast on glass, links and images, reduced motion and no JavaScript, at 390 and 1440 px. Locally they use the installed Chrome. GitHub Actions (`tests.yml`) also runs Firefox, WebKit, screenshot comparisons and Lighthouse. Screenshot baselines are made on GitHub: run the Tests workflow with `update_screens`, look at the pictures, and commit `tests/e2e/screens/`.
+
+The older browser script uses the actual Playwright MCP server. It checks content, responsive layouts, keyboard interactions, architecture links, reduced motion and browser console errors. Verification artifacts go into the ignored `test-results/` directory.
 
 ## Project structure
 
@@ -52,13 +60,15 @@ src/
   hooks/                     Media queries and lifecycle utilities
   lib/                       Shared types, site identity and SEO helpers
   animations/                Optional smooth scrolling utility
-public/                      Portrait, project illustrations and résumé
-scripts/                     Browser, SEO and production verification
+  kit/                       Glass material and lens, copied from the shared UI kit
+public/                      Portrait, project screenshots and résumé
+scripts/                     Screenshots, browser, SEO and production verification
+tests/                       Playwright tests
 ```
 
-Edit `src/data/projects.ts` for case study content. Each project includes its summary, implementation, architecture stages, scope and next iteration. Home page images are project illustrations or each project’s own share image; the case study covers are conceptual diagrams.
+Edit `src/data/projects.ts` for case study content. Each project includes its summary, implementation, architecture stages, scope and next iteration. Pictures of the live demos are in `public/shots/`; `node scripts/shots.mjs [slug]` takes them again. Forest Segmentation shows its saved notebook output, and the case study covers are conceptual diagrams.
 
-The case studies, in order, are Guardian Sense, Vehicle Counter, Check INN, Spare Parts Management, Health Appointments, Disease Prediction, Forest Segmentation, License Plate Reader, Campus Polls and Face Mask Detection. Each entry links to its repository and, where one exists, a `live` demo. Numbers come from the project repositories; owner-provided experience figures are retained.
+The case studies, in order, are Vehicle Counter, Check INN, Guardian Sense, Health Appointments, Spare Parts Management, Disease Prediction, Campus Polls, Forest Segmentation, License Plate Reader and Face Mask Detection. Each entry links to its repository and, where one exists, a `live` demo. Numbers come from the project repositories; owner-provided experience figures are retained.
 
 ## Deploy
 

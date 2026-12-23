@@ -56,7 +56,7 @@ export default function HeroVisual() {
       )}
       {!reducedMotion && !mobile && visible && (
         <button
-          className="visual-pause"
+          className="visual-pause glass"
           onClick={() => setPaused(!paused)}
           aria-label={paused ? 'Play sculpture animation' : 'Pause sculpture animation'}
           aria-pressed={paused}
