@@ -279,4 +279,216 @@ export const projectsData = [
       },
     ],
   },
+  {
+    slug: 'forest-segmentation',
+    title: 'Forest Segmentation',
+    subtitle: 'A U-Net comparison for marking forest pixels',
+    category: 'Computer Vision & Deep Learning',
+    year: '2025',
+    featured: false,
+    image: '/forest-samples.jpg',
+    imageAlt:
+      'Ten test samples in four columns: aerial image, ground truth mask, mask predicted by the model trained from scratch, and the transfer model output, which is one flat black square in every row.',
+    imageCaption:
+      'Saved notebook output. Each row shows the input, the ground truth, the scratch model and the transfer model. In the masks, white is forest. The transfer column is a single value in every sample; the plot draws a constant image as black, and the test metrics show that value is forest.',
+    github: 'https://github.com/Abdullahar990/Forest_Segmentation',
+    sourceLabel: 'View repository',
+    summary:
+      'A university deep learning assignment comparing a U-Net with a ResNet50 encoder trained from scratch against ImageNet transfer learning. The transfer run failed to learn.',
+    overviewTitle: 'Two training runs, one of which failed.',
+    overview:
+      'The task is to mark which pixels of an aerial image are forest. Both runs use a U-Net with a ResNet50 encoder on the Kaggle augmented forest segmentation dataset, split into 3,575 training, 511 validation and 1,022 test images, at 128 × 128 with a batch size of 8. The model trained from scratch for 100 epochs reached a test IoU of 0.701, accuracy 0.774, precision 0.771, recall 0.886 and F1 0.824. The ImageNet transfer model, trained for 50 frozen and 50 fine-tuning epochs, reached IoU 0.599, accuracy 0.599, precision 0.599, recall 1.000 and F1 0.749.',
+    scope:
+      'A recall of 1.000 with precision equal to accuracy means the transfer model marked every pixel as forest. That run failed to learn and is not evidence that transfer learning is worse. The scratch model overfits: training accuracy was 0.961 against 0.774 on validation. The trained weights are not in the repository.',
+    nextIteration:
+      'Find out why the transfer run did not learn, starting with its input preprocessing and learning rates, then address the overfitting in the scratch model and compare the two again.',
+    metrics: [
+      { label: 'Test IoU, from scratch', value: '0.701' },
+      { label: 'Test F1, from scratch', value: '0.824' },
+      { label: 'Test images', value: '1,022' },
+      { label: 'Input size', value: '128 × 128' },
+    ],
+    tech: ['Python', 'TensorFlow', 'Keras', 'ResNet50', 'U-Net'],
+    architectureDetails: [
+      {
+        title: 'Share one architecture',
+        description:
+          'Both runs use a U-Net decoder over a ResNet50 encoder. The comparison is between random encoder weights and ImageNet weights.',
+      },
+      {
+        title: 'Train the transfer model in two phases',
+        description:
+          'The encoder is frozen for 50 epochs, then the whole network is trained for another 50 at a lower learning rate.',
+      },
+      {
+        title: 'Read the metrics together',
+        description:
+          'F1 of 0.749 alone looks usable. Recall of 1.000 next to precision equal to accuracy shows that the model predicts a single class.',
+      },
+    ],
+    stages: [
+      {
+        step: '01',
+        tag: 'DATA SPLIT',
+        title: 'Load images and masks',
+        desc: 'Image and mask pairs are split into 3,575 training, 511 validation and 1,022 test samples, resized to 128 × 128 and batched in eights.',
+      },
+      {
+        step: '02',
+        tag: 'FROM SCRATCH',
+        title: 'Train for 100 epochs',
+        desc: 'The U-Net starts with an untrained ResNet50 encoder and is trained with a combined binary cross-entropy and Dice loss.',
+      },
+      {
+        step: '03',
+        tag: 'TRANSFER LEARNING',
+        title: 'Freeze, then fine-tune',
+        desc: 'A second model loads ImageNet encoder weights, trains 50 epochs with the encoder frozen and 50 more with all layers trainable.',
+      },
+      {
+        step: '04',
+        tag: 'EVALUATION',
+        title: 'Compare on the test set',
+        desc: 'IoU, accuracy, precision, recall and F1 are computed over all test pixels, alongside a grid of sample predictions.',
+      },
+    ],
+  },
+  {
+    slug: 'license-plate',
+    title: 'License Plate Reader',
+    subtitle: 'Plate detection, tracking and OCR on video',
+    category: 'Computer Vision & OCR',
+    year: '2025',
+    featured: false,
+    github: 'https://github.com/Abdullahar990/Lisence-Plate-Detection',
+    sourceLabel: 'View repository',
+    summary:
+      'A notebook that finds number plates in video with a fine-tuned YOLO detector, follows each one with ByteTrack, reads it with Tesseract and votes across frames.',
+    overviewTitle: 'Do not trust a single frame.',
+    overview:
+      'Reading text from moving video gives different results from frame to frame. This notebook runs a fine-tuned YOLO plate detector at a confidence of 0.5, keeps an id for each plate with ByteTrack, crops and thresholds the plate, and reads it with Tesseract. The reads for a track are collected, and once there are 100 of them the most common one is reported.',
+    scope:
+      'No accuracy was measured. The detector weights come from a file that is not in the repository, and the training of that detector is not in the notebook. A track with fewer than 100 reads is never reported.',
+    nextIteration:
+      'Label a test video and measure detection and reading accuracy, document where the detector weights came from, and report short tracks as well.',
+    metrics: [
+      { label: 'Detection confidence', value: '0.5' },
+      { label: 'Tracker', value: 'ByteTrack' },
+      { label: 'Reads per vote', value: '100' },
+      { label: 'Measured accuracy', value: 'None' },
+    ],
+    tech: ['Python', 'Ultralytics YOLO', 'OpenCV', 'Tesseract', 'ByteTrack'],
+    architectureDetails: [
+      {
+        title: 'Track before reading',
+        description:
+          'A ByteTrack id links the detections of one plate across frames, so its reads can be grouped together.',
+      },
+      {
+        title: 'Prepare the crop for OCR',
+        description:
+          'Each crop is converted to grayscale, doubled in size and binarised with an Otsu threshold. Tesseract is limited to capital letters and digits.',
+      },
+      {
+        title: 'Vote across frames',
+        description:
+          'Taking the most common of many reads reduces the effect of one bad frame. It does not show that the chosen text is correct.',
+      },
+    ],
+    stages: [
+      {
+        step: '01',
+        tag: 'DETECTION',
+        title: 'Find plates in each frame',
+        desc: 'A fine-tuned YOLO model looks for number plates and keeps detections with a confidence of at least 0.5.',
+      },
+      {
+        step: '02',
+        tag: 'TRACKING',
+        title: 'Assign a ByteTrack id',
+        desc: 'The tracker carries an id from frame to frame for each detected plate.',
+      },
+      {
+        step: '03',
+        tag: 'OCR',
+        title: 'Read the cropped plate',
+        desc: 'The crop is thresholded and passed to Tesseract in single-line mode. Characters other than A to Z and 0 to 9 are removed.',
+      },
+      {
+        step: '04',
+        tag: 'VOTING',
+        title: 'Keep the most common read',
+        desc: 'Once a track has 100 reads, the most frequent text is reported and drawn on that frame.',
+      },
+    ],
+  },
+  {
+    slug: 'face-mask',
+    title: 'Face Mask Detection',
+    subtitle: 'A YOLOv8n model fine-tuned on three mask classes',
+    category: 'Computer Vision & Object Detection',
+    year: '2025',
+    featured: false,
+    github: 'https://github.com/Abdullahar990/Face_mask_detection',
+    sourceLabel: 'View repository',
+    summary:
+      'A notebook that converts XML annotations to YOLO labels and fine-tunes YOLOv8n for 100 epochs to detect three kinds of face mask use.',
+    overviewTitle: 'Turn annotations into a detector.',
+    overview:
+      'This notebook uses the Kaggle face mask detection dataset by andrewmvd. Its XML annotations are converted into YOLO label files for three classes: with mask, without mask and mask worn incorrectly. The images are split 80/20 into training and validation sets, and a YOLOv8n model is fine-tuned for 100 epochs at 640 pixels.',
+    scope:
+      'No metric was saved in the notebook and the trained weights are not in the repository, so there is no measured result to report.',
+    nextIteration:
+      'Rerun the training, save the validation metrics for each class together with the weights, and test on images from outside the dataset.',
+    metrics: [
+      { label: 'Base model', value: 'YOLOv8n' },
+      { label: 'Training epochs', value: '100' },
+      { label: 'Image size', value: '640 px' },
+      { label: 'Saved metrics', value: 'None' },
+    ],
+    tech: ['Python', 'Ultralytics YOLOv8', 'OpenCV', 'Scikit-learn'],
+    architectureDetails: [
+      {
+        title: 'Convert the box format',
+        description:
+          'Corner coordinates from each XML file become a normalised centre, width and height, with a numeric class id.',
+      },
+      {
+        title: 'Split with a fixed seed',
+        description:
+          'Images and their label files are divided 80/20 with a fixed random state, so the split can be repeated.',
+      },
+      {
+        title: 'Start from a small model',
+        description:
+          'Training begins from YOLOv8n weights and continues for 100 epochs on the three mask classes.',
+      },
+    ],
+    stages: [
+      {
+        step: '01',
+        tag: 'ANNOTATIONS',
+        title: 'Convert XML to YOLO labels',
+        desc: 'Each annotated object is written as one label line with its class id and normalised box.',
+      },
+      {
+        step: '02',
+        tag: 'DATA SPLIT',
+        title: 'Separate training and validation',
+        desc: 'The image and label pairs are split 80/20 and described in a data.yaml file.',
+      },
+      {
+        step: '03',
+        tag: 'TRAINING',
+        title: 'Fine-tune YOLOv8n',
+        desc: 'The model trains for 100 epochs at an image size of 640 pixels.',
+      },
+      {
+        step: '04',
+        tag: 'INFERENCE',
+        title: 'Draw the predictions',
+        desc: 'The best weights from the run are loaded and applied to an image at a confidence of 0.35.',
+      },
+    ],
+  },
 ];

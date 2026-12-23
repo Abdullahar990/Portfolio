@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { projectsData } from '@/data/projects';
 import SectionHeading from '@/components/ui/SectionHeading';
+import { covers } from '@/components/projects/ProjectCover';
 
 export default function ProjectsSection() {
   const featured = projectsData.find((project) => project.featured) ?? projectsData[0];
@@ -52,7 +53,7 @@ export default function ProjectsSection() {
             <span>Mobile + machine learning ↗</span>
           </div>
           <Image
-            src={featured.image}
+            src={featured.image!}
             alt="An ambulance representing Guardian Sense’s emergency response system"
             fill
             sizes="(max-width: 800px) 100vw, 48vw"
@@ -64,41 +65,53 @@ export default function ProjectsSection() {
         </Link>
       </article>
       <div className="project-list">
-        {other.map((project, index) => (
-          <article key={project.slug} className="project-row">
-            <span className="project-index eyebrow">0{index + 2}</span>
-            <Link
-              href={`/projects/${project.slug}`}
-              className={`project-thumbnail project-thumbnail-${index}`}
-              aria-label={`View ${project.title}`}
-            >
-              <Image
-                src={project.image}
-                alt={`${project.title} project illustration`}
-                fill
-                sizes="(max-width: 600px) 100vw, 220px"
-                className="project-image"
-                quality={85}
-              />
-            </Link>
-            <div className="project-row-copy">
-              <p className="eyebrow">{project.category}</p>
-              <h3>
-                <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-              </h3>
-              <p>{project.summary}</p>
-              <span className="project-stack">{project.tech.slice(0, 4).join(' · ')}</span>
-            </div>
-            <Link
-              className="project-open"
-              href={`/projects/${project.slug}`}
-              aria-label={`Read ${project.title} case study`}
-            >
-              <ArrowUpRight size={26} aria-hidden="true" />
-            </Link>
-          </article>
-        ))}
+        {other.map((project, index) => {
+          const Icon = covers[project.slug as keyof typeof covers].Icon;
+          return (
+            <article key={project.slug} className="project-row">
+              <span className="project-index eyebrow">{String(index + 2).padStart(2, '0')}</span>
+              <Link
+                href={`/projects/${project.slug}`}
+                className={`project-thumbnail project-thumbnail-${index}`}
+                aria-label={`View ${project.title}`}
+              >
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} project illustration`}
+                    fill
+                    sizes="(max-width: 600px) 100vw, 220px"
+                    className="project-image"
+                    quality={85}
+                  />
+                ) : (
+                  <span className="project-thumbnail-icon">
+                    <Icon size={52} strokeWidth={1} aria-hidden="true" />
+                  </span>
+                )}
+              </Link>
+              <div className="project-row-copy">
+                <p className="eyebrow">{project.category}</p>
+                <h3>
+                  <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                </h3>
+                <p>{project.summary}</p>
+                <span className="project-stack">{project.tech.slice(0, 4).join(' · ')}</span>
+              </div>
+              <Link
+                className="project-open"
+                href={`/projects/${project.slug}`}
+                aria-label={`Read ${project.title} case study`}
+              >
+                <ArrowUpRight size={26} aria-hidden="true" />
+              </Link>
+            </article>
+          );
+        })}
       </div>
+      <Link className="text-link notebooks-link" href="/notebooks">
+        Notebooks &amp; small programs <ArrowRight size={17} aria-hidden="true" />
+      </Link>
     </section>
   );
 }

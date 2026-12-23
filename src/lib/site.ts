@@ -86,7 +86,9 @@ export function pageMetadata({
     alt:
       imageSlug === 'home'
         ? 'Muhammad Abdullah — Full Stack AI Developer portfolio'
-        : `${title} — project case study by Muhammad Abdullah`,
+        : imageSlug === 'notebooks'
+          ? 'Notebooks and small programs by Muhammad Abdullah'
+          : `${title} — project case study by Muhammad Abdullah`,
   };
   return {
     title,
@@ -146,8 +148,10 @@ export function homeStructuredData() {
   };
 }
 
-export function projectStructuredData(project: Project) {
-  const path = `/projects/${project.slug}`;
+export function projectStructuredData(
+  project: Pick<Project, 'slug' | 'title' | 'summary' | 'category' | 'tech'>,
+  path = `/projects/${project.slug}`,
+) {
   const url = publicUrl(path);
   return {
     '@context': 'https://schema.org',

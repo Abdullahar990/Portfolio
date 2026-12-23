@@ -91,7 +91,7 @@ try {
         await page.screenshot({ path: 'test-results/case-study-desktop.png', fullPage: true });
         await page.locator('.case-flow-node').nth(2).click();
         await page.waitForFunction(() => document.querySelector('.case-flow-node[aria-current="step"]')?.getAttribute('href') === '#stage-03');
-        for (const slug of ['guardiansense', 'check-inn', 'disease-prediction', 'spare-parts']) {
+        for (const slug of ['guardiansense', 'check-inn', 'disease-prediction', 'spare-parts', 'forest-segmentation', 'license-plate', 'face-mask']) {
           await page.goto(${JSON.stringify(base)} + '/projects/' + slug);
           await checkAccessibility('/projects/' + slug);
           assert(await page.locator('.case-flow-stage').count() === 4, 'Missing stages on ' + slug);
@@ -100,6 +100,16 @@ try {
             await page.setViewportSize({ width, height: 900 });
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Case study overflow: ' + slug + ' at ' + width);
           }
+        }
+        await page.goto(${JSON.stringify(base + '/notebooks')});
+        await checkAccessibility('/notebooks');
+        for (const img of await page.locator('main img').all()) {
+          await img.scrollIntoViewIfNeeded();
+          await img.evaluate(async (el) => { await el.decode(); if (!el.naturalWidth) throw new Error('Image did not load: ' + el.getAttribute('src')); });
+        }
+        for (const width of [320, 360, 390, 768, 1024, 1440]) {
+          await page.setViewportSize({ width, height: 900 });
+          assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Notebooks overflow at ' + width);
         }
         await page.setViewportSize({ width: 390, height: 844 });
         await page.goto(${JSON.stringify(base + '/projects/guardiansense')});
@@ -118,7 +128,7 @@ try {
         assert(fallbackBounds.y + fallbackBounds.height <= heroBounds.y, 'No-JavaScript navigation overlaps hero');
         await staticContext.close();
         assert(errors.length === 0, 'Browser errors: ' + errors.join('; '));
-        return { passed: true, production: ${production}, studio, desktop: '1440x900', mobile: '390x844', reducedMotion: 'readable architecture', caseStudy: 'four routes; six widths; stage anchors; loaded images; no JavaScript', drawingBuffer, accessibility, consoleErrors: errors };
+        return { passed: true, production: ${production}, studio, desktop: '1440x900', mobile: '390x844', reducedMotion: 'readable architecture', caseStudy: 'seven case routes and notebooks; six widths; stage anchors; loaded images; no JavaScript', drawingBuffer, accessibility, consoleErrors: errors };
       }`,
       },
     },

@@ -2153,3 +2153,33 @@ img {
     aspect-ratio: 0.95;
   }
 }
+.project-thumbnail-icon {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--signal);
+}
+.notebooks-link {
+  margin-top: 30px;
+}
+.case-samples {
+  max-width: 800px;
+  margin: 0 auto 80px;
+}
+.case-samples img,
+.notebook-figure img {
+  width: 100%;
+  height: auto;
+}
+.case-samples figcaption {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-dim);
+  margin-top: 14px;
+}
+.notebooks-page h3 {
+  overflow-wrap: anywhere;
+}
+.notebook-figure {
+  margin-bottom: 16px;
+}

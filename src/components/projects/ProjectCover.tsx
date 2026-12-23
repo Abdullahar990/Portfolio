@@ -6,10 +6,13 @@ import {
   Package,
   CircleCheck,
   Database,
+  Trees,
+  ScanText,
+  ScanFace,
 } from 'lucide-react';
 import type { Project } from '@/lib/types';
 
-const covers = {
+export const covers = {
   guardiansense: {
     Icon: Activity,
     label: 'EDGE INTELLIGENCE',
@@ -45,6 +48,33 @@ const covers = {
     process: 'Products & suppliers',
     output: 'Dashboard counts',
     detail: 'PHP pages → MySQL records → inventory dashboard',
+  },
+  'forest-segmentation': {
+    Icon: Trees,
+    label: 'SEMANTIC SEGMENTATION',
+    heading: 'Forest or not, pixel by pixel.',
+    input: 'Aerial image',
+    process: 'U-Net · ResNet50',
+    output: 'Forest mask',
+    detail: 'Aerial image → U-Net → forest mask',
+  },
+  'license-plate': {
+    Icon: ScanText,
+    label: 'VIDEO RECOGNITION',
+    heading: 'Track it. Read it. Vote.',
+    input: 'Video frames',
+    process: 'Detect, track, OCR',
+    output: 'Voted text',
+    detail: 'YOLO → ByteTrack → Tesseract → vote',
+  },
+  'face-mask': {
+    Icon: ScanFace,
+    label: 'OBJECT DETECTION',
+    heading: 'Three classes, one detector.',
+    input: 'Annotated images',
+    process: 'YOLOv8n training',
+    output: 'Class boxes',
+    detail: 'XML annotations → YOLO labels → YOLOv8n',
   },
 };
 

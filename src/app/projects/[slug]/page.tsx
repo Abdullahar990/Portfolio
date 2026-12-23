@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, ArrowRight } from 'lucide-react';
@@ -85,6 +86,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <p>{project.overview}</p>
           </div>
         </section>
+        {project.image && project.imageCaption && (
+          <figure className="case-samples">
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              width={1100}
+              height={1976}
+              sizes="(max-width: 799px) 100vw, 800px"
+              quality={85}
+            />
+            <figcaption>{project.imageCaption}</figcaption>
+          </figure>
+        )}
       </div>
       <div id="architecture-sequence" className="case-architecture-band">
         <ArchitectureFlow projectSlug={project.slug} stages={project.stages} />

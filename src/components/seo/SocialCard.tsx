@@ -1,7 +1,9 @@
 import type { Project } from '@/lib/types';
 import { site } from '@/lib/site';
 
-export default function SocialCard({ project }: { project?: Project }) {
+type CardContent = Pick<Project, 'title' | 'category' | 'tech' | 'year'> & { kicker?: string };
+
+export default function SocialCard({ project }: { project?: CardContent }) {
   const title = project?.title ?? site.name;
   const category = project?.category ?? site.role;
   const technologies =
@@ -32,7 +34,9 @@ export default function SocialCard({ project }: { project?: Project }) {
           ma<span style={{ color: '#a84429' }}>.</span>
         </div>
         <div style={{ fontSize: 17, letterSpacing: 2, textTransform: 'uppercase' }}>
-          {project ? 'Selected work / Case study' : 'Developer portfolio / Lahore, Pakistan'}
+          {project
+            ? (project.kicker ?? 'Selected work / Case study')
+            : 'Developer portfolio / Lahore, Pakistan'}
         </div>
       </div>
       <div style={{ display: 'flex', flex: 1, alignItems: 'center', gap: 32 }}>

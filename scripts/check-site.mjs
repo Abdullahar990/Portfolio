@@ -22,6 +22,10 @@ const routes = [
   '/projects/check-inn',
   '/projects/disease-prediction',
   '/projects/spare-parts',
+  '/projects/forest-segmentation',
+  '/projects/license-plate',
+  '/projects/face-mask',
+  '/notebooks',
 ];
 const titles = new Set();
 const descriptions = new Set();

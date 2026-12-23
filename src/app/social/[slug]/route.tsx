@@ -6,12 +6,23 @@ export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ slug: 'home' }, ...projectsData.map(({ slug }) => ({ slug }))];
+  return [{ slug: 'home' }, { slug: 'notebooks' }, ...projectsData.map(({ slug }) => ({ slug }))];
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = projectsData.find((project) => project.slug === slug);
-  if (slug !== 'home' && !project) return new Response('Not found', { status: 404 });
-  return new ImageResponse(<SocialCard project={project} />, { width: 1200, height: 630 });
+  if (slug !== 'home' && slug !== 'notebooks' && !project)
+    return new Response('Not found', { status: 404 });
+  const card =
+    slug === 'notebooks'
+      ? {
+          title: 'Notebooks & small programs',
+          category: 'Smaller work',
+          tech: ['Python', 'OpenCV', 'NumPy', 'Keras'],
+          year: '',
+          kicker: 'Notebooks / Code',
+        }
+      : project;
+  return new ImageResponse(<SocialCard project={card} />, { width: 1200, height: 630 });
 }
