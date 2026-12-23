@@ -1,6 +1,6 @@
 # Muhammad Abdullah — developer portfolio
 
-An editorial portfolio for a full-stack AI developer in Lahore, built with Next.js App Router, React and strict TypeScript. The home page introduces the developer, selected work, experience, skills and course certificates. Four case studies explain the projects through readable narratives and lightweight system diagrams.
+An editorial portfolio for a full-stack AI developer in Lahore, built with Next.js App Router, React and strict TypeScript. The home page introduces the developer, selected work, experience, skills and course certificates. Ten case studies explain the projects through readable narratives and lightweight system diagrams.
 
 The site uses a warm paper, ink and rust palette, server-rendered reading content, responsive layouts and reduced-motion fallbacks. An original Three.js sculpture is progressively loaded on the home page. All animation tools used by the site are free; Motion Studio and subscription-based editing are not required.
 
@@ -56,9 +56,9 @@ public/                      Portrait, project illustrations and résumé
 scripts/                     Browser, SEO and production verification
 ```
 
-Edit `src/data/projects.ts` for case study content. Each project includes its summary, implementation, architecture stages, scope and next iteration. The image assets on the home page are project illustrations; the case study covers are conceptual diagrams, not screenshots of deployed products.
+Edit `src/data/projects.ts` for case study content. Each project includes its summary, implementation, architecture stages, scope and next iteration. Home page images are project illustrations or each project’s own share image; the case study covers are conceptual diagrams.
 
-The selected projects are [Guardian Sense](https://github.com/Abdullahar990/GuardianSense), [Check INN, Chill Out](https://github.com/Abdullahar990/check-inn-chill-out), [Disease Prediction System](https://github.com/Abdullahar990/Disease-Prediction-App) and [Spare Parts Management](https://github.com/Abdullahar990/Spare-Parts-Management-System). Case studies distinguish demonstrated functionality from proposed improvements. Owner-provided experience figures and reported Guardian Sense benchmarks are retained.
+The case studies, in order, are Guardian Sense, Vehicle Counter, Check INN, Spare Parts Management, Health Appointments, Disease Prediction, Forest Segmentation, License Plate Reader, Campus Polls and Face Mask Detection. Each entry links to its repository and, where one exists, a `live` demo. Numbers come from the project repositories; owner-provided experience figures are retained.
 
 ## Deploy
 

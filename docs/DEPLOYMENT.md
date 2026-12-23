@@ -38,7 +38,7 @@ TEST_BASE_URL=http://localhost:3000 npm run check:site
 
 When a public origin was configured at build time, pass the same `SITE_URL` to `check:site`. This verifies the built canonical URLs rather than assuming they match localhost. The browser checks exercise all case studies, responsive layouts, reduced motion, no-JavaScript content and console errors.
 
-After deployment, check the public home page, all four case studies, `/robots.txt`, `/sitemap.xml`, and the `/social/home` sharing image. Confirm that production pages can be indexed and preview pages cannot. Submit the production sitemap to Search Console if you want indexing reports. No search ranking or real-user performance score is guaranteed by local checks.
+After deployment, check the public home page, all case studies, `/robots.txt`, `/sitemap.xml`, and the `/social/home` sharing image. Confirm that production pages can be indexed and preview pages cannot. Submit the production sitemap to Search Console if you want indexing reports. No search ranking or real-user performance score is guaranteed by local checks.
 
 ## Credentials and owner actions
 

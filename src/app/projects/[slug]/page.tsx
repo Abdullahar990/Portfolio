@@ -52,6 +52,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <span>.</span>
             </h1>
             <p className="case-intro-summary">{project.summary}</p>
+            {project.live && (
+              <div className="case-links">
+                {project.live.map((link) => (
+                  <a
+                    key={link.url}
+                    className="text-link"
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {link.label} <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
             <a className="text-link" href="#project-overview">
               Explore the case study <ArrowRight size={16} aria-hidden="true" />
             </a>
@@ -86,19 +101,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <p>{project.overview}</p>
           </div>
         </section>
-        {project.image && project.imageCaption && (
+        {project.figure && (
           <figure className="case-samples">
-            <a href={project.image} target="_blank" rel="noopener noreferrer">
+            <a href={project.figure.src} target="_blank" rel="noopener noreferrer">
               <Image
-                src={project.image}
-                alt={`${project.imageAlt} Opens full size.`}
-                width={1100}
-                height={1976}
+                src={project.figure.src}
+                alt={`${project.figure.alt} Opens full size.`}
+                width={project.figure.width}
+                height={project.figure.height}
                 sizes="(max-width: 799px) 100vw, 800px"
                 quality={85}
               />
             </a>
-            <figcaption>{project.imageCaption}</figcaption>
+            <figcaption>{project.figure.caption}</figcaption>
           </figure>
         )}
       </div>
@@ -148,14 +163,27 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <li key={technology}>{technology}</li>
               ))}
             </ul>
-            <a
-              className="text-link"
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Explore the repository <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            <div className="case-links">
+              {project.live?.map((link) => (
+                <a
+                  key={link.url}
+                  className="text-link"
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label} <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              ))}
+              <a
+                className="text-link"
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explore the repository <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </section>
         <Link className="case-next" href={`/projects/${nextProject.slug}`}>

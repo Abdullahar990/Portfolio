@@ -9,6 +9,9 @@ import {
   Trees,
   ScanText,
   ScanFace,
+  Car,
+  CalendarCheck,
+  Vote,
 } from 'lucide-react';
 import type { Project } from '@/lib/types';
 
@@ -24,12 +27,12 @@ export const covers = {
   },
   'check-inn': {
     Icon: Search,
-    label: 'BOOKING EXPERIENCE',
-    heading: 'Explore a stay. Shape the experience.',
-    input: 'Discover',
-    process: 'Room & form views',
-    output: 'Property form',
-    detail: 'A connected experience for guests and property owners',
+    label: 'HOTEL BOOKING',
+    heading: 'Pick a stay. Book it once.',
+    input: 'Hotel & dates',
+    process: 'Postgres rules',
+    output: 'Booking',
+    detail: 'Browser → Supabase → no overlapping stays',
   },
   'disease-prediction': {
     Icon: BrainCircuit,
@@ -44,10 +47,10 @@ export const covers = {
     Icon: Package,
     label: 'INVENTORY OPERATIONS',
     heading: 'Every part. Accounted for.',
-    input: 'Login interface',
+    input: 'Demo account',
     process: 'Products & suppliers',
-    output: 'Dashboard counts',
-    detail: 'PHP pages → MySQL records → inventory dashboard',
+    output: 'Stock dashboard',
+    detail: 'Next.js → Supabase → inventory dashboard',
   },
   'forest-segmentation': {
     Icon: Trees,
@@ -75,6 +78,33 @@ export const covers = {
     process: 'YOLOv8n training',
     output: 'Class boxes',
     detail: 'XML annotations → YOLO labels → YOLOv8n',
+  },
+  'vehicle-counter': {
+    Icon: Car,
+    label: 'BROWSER VISION',
+    heading: 'Detect, follow, count.',
+    input: 'Video frames',
+    process: 'YOLOv8n & tracker',
+    output: 'Line counts',
+    detail: 'Video → ONNX Runtime Web → counts',
+  },
+  'health-appointments': {
+    Icon: CalendarCheck,
+    label: 'CLINIC BOOKING',
+    heading: 'One slot, one booking.',
+    input: 'Doctor & slot',
+    process: 'Postgres rules',
+    output: 'Appointment',
+    detail: 'Browser → Supabase → one booking per slot',
+  },
+  'campus-polls': {
+    Icon: Vote,
+    label: 'CLIENT-SIDE POLLING',
+    heading: 'Ask, vote, close.',
+    input: 'Poll question',
+    process: 'Redux store',
+    output: 'Live results',
+    detail: 'React → Redux Toolkit → browser storage',
   },
 };
 

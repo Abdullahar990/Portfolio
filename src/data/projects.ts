@@ -2,44 +2,57 @@ export const projectsData = [
   {
     slug: 'guardiansense',
     title: 'Guardian Sense',
-    subtitle: 'On-device accident detection and connected response portals',
+    subtitle: 'Phone-based accident detection and three response portals',
     category: 'Applied AI & Mobile',
     year: '2024',
     featured: true,
     image: '/GS.jpg',
+    figure: {
+      src: '/guardiansense-results.png',
+      width: 1600,
+      height: 296,
+      alt: 'Four bar charts of accuracy, precision, recall, F1, AUC-ROC and average precision. Scores are near 1 on the labelled IMU set and much lower on the other three tests, lowest on the uncontrolled test.',
+      caption:
+        'The repository’s saved evaluation report. From left: controlled test, general controlled test, uncontrolled test and labelled IMU set.',
+    },
     github: 'https://github.com/Abdullahar990/GuardianSense',
     sourceLabel: 'View repository',
+    live: [
+      { label: 'Admin portal', url: 'https://abdullah-guardiansense-admin.vercel.app' },
+      { label: 'Hospital portal', url: 'https://abdullah-guardiansense-hospital.vercel.app' },
+      { label: 'Police portal', url: 'https://abdullah-guardiansense-police.vercel.app' },
+    ],
     summary:
-      'A Flutter app that detects unusual motion using smartphone sensors and on-device machine learning, connected to hospital, police and admin response portals.',
+      'A team project: a Flutter app that looks for crash-like motion with on-device machine learning, plus admin, hospital and police web portals. Test results are strong on one labelled set and weak on uncontrolled driving.',
     overviewTitle: 'Detect an incident close to the source.',
     overview:
-      'An accident-detection model is useful only when its output can reach the people who need it. Guardian Sense connects a mobile detection pipeline with incident records and response dashboards. The Flutter app processes accelerometer and gyroscope data locally with ONNX models. Supabase and a Node.js API connect those incidents to three Next.js portals, where responders can review and manage them.',
+      'Guardian Sense was a team project. The Flutter app reads the phone’s accelerometer, gyroscope and GPS speed, runs an LSTM autoencoder and an Isolation Forest as ONNX models on the phone, and writes an incident with its location to Supabase. Admin, hospital and police portals built with Next.js, with a Node.js API, are used to view and manage incidents.',
     scope:
-      'Detection runs on the phone; incident sharing and the response portals need a network connection. The figures below the introduction are project-reported detection benchmarks, rather than a guarantee of emergency response time.',
+      'The repository’s saved report gives accuracy / F1 of 0.803 / 0.626 on the controlled test, 0.527 / 0.670 on the general controlled test, 0.441 / 0.351 on the uncontrolled test and 0.998 / 0.992 on the labelled IMU set. It is not ready for real use. The normal rows of the labelled set were also used in training, and the score weights and threshold were chosen on each test set, so these are not independent results. The web demo uses made-up data and is not connected to emergency services, and the phone app is not connected to the demo.',
     nextIteration:
-      'Evaluate false positives across more devices and everyday motion, then measure battery use and end-to-end alert delivery separately from model inference.',
+      'Test on data kept out of training, fix the threshold before testing, evaluate the same decision rule that the phone uses, and reduce false alarms on uncontrolled driving.',
     metrics: [
-      { label: 'Reported detection accuracy', value: '92%' },
-      { label: 'Reported inference latency', value: '<800ms' },
-      { label: 'Sensor sampling rate', value: '50 Hz' },
-      { label: 'Response interfaces', value: '3 portals' },
+      { label: 'Accuracy / F1, labelled IMU set', value: '0.998 / 0.992' },
+      { label: 'Accuracy / F1, controlled test', value: '0.803 / 0.626' },
+      { label: 'Accuracy / F1, uncontrolled test', value: '0.441 / 0.351' },
+      { label: 'Accuracy / F1, general controlled', value: '0.527 / 0.670' },
     ],
     tech: ['Flutter', 'ONNX', 'TensorFlow', 'Python', 'Next.js', 'Node.js', 'Supabase'],
     architectureDetails: [
       {
         title: 'Keep inference on the device',
         description:
-          'Export the Python-trained models to ONNX so the Flutter client can analyse sensor windows locally, without sending every sample to a server.',
+          'The Python-trained models are exported to ONNX, so the Flutter app can score motion data without sending every reading to a server.',
       },
       {
-        title: 'Combine two views of motion',
+        title: 'Require both models to agree',
         description:
-          'An LSTM autoencoder models movement over time. An Isolation Forest adds an anomaly score, helping the pipeline distinguish unusual motion from its baseline.',
+          'The app raises an incident only when the Isolation Forest marks the reading as unusual and the LSTM reconstruction error is above its threshold.',
       },
       {
         title: 'Separate response workflows',
         description:
-          'Hospital, police and admin portals share incident data through Supabase and a Node.js API, while each interface presents the information relevant to its users.',
+          'Admin, hospital and police portals share incident data through Supabase and a Node.js API, and each shows what its users need.',
       },
     ],
     stages: [
@@ -47,235 +60,373 @@ export const projectsData = [
         step: '01',
         tag: 'SENSOR INPUT',
         title: 'Accelerometer & gyroscope data',
-        desc: 'The phone samples acceleration and rotation at 50 Hz, building a short window of motion data for the detection pipeline.',
+        desc: 'Once a second the app turns the latest sensor readings and GPS speed into 28 features. It skips detection below 5 km/h.',
       },
       {
         step: '02',
         tag: 'LOCAL INFERENCE',
         title: 'LSTM autoencoder via ONNX',
-        desc: 'The on-device model reconstructs a motion window. A larger difference between the input and reconstruction indicates movement outside the learned baseline.',
+        desc: 'The model reconstructs a window of 15 rows. A larger difference between input and reconstruction means the motion is further from what it learned as normal.',
       },
       {
         step: '03',
         tag: 'ANOMALY DETECTION',
-        title: 'Isolation Forest scoring',
-        desc: 'An additional anomaly model scores the sensor features. The detection logic combines the model outputs to decide whether to raise an incident.',
+        title: 'Isolation Forest check',
+        desc: 'A second model scores the newest row. Both models have to flag it before the app raises an incident.',
       },
       {
         step: '04',
         tag: 'CONNECTED RESPONSE',
         title: 'Incident records & response portals',
-        desc: 'An incident is shared through Supabase and backend services. Hospital, police and admin interfaces let responders view incidents and manage their status.',
+        desc: 'The app writes the incident and location to Supabase. The portals let responders view incidents and manage their status.',
+      },
+    ],
+  },
+  {
+    slug: 'vehicle-counter',
+    title: 'Vehicle Counter',
+    subtitle: 'Vehicle detection and line counting in the browser',
+    category: 'Computer Vision & Web',
+    year: '2025',
+    featured: false,
+    image: '/vehicle-counter.jpg',
+    github: 'https://github.com/Abdullahar990/vehicle_counter_app',
+    sourceLabel: 'View repository',
+    live: [{ label: 'Live demo', url: 'https://abdullah-vehicle-counter.vercel.app' }],
+    summary:
+      'Counts vehicles that cross a line in a video. YOLOv8n runs in the browser with ONNX Runtime Web, so a video you choose never leaves your device.',
+    overviewTitle: 'Run the detector where the video is.',
+    overview:
+      'This is a browser port of a Flask app, which is kept in legacy-flask/. YOLOv8n is exported to ONNX and run with ONNX Runtime Web, through WebGPU when it is available and on the processor otherwise. A small tracker follows each box between frames, and a line counter records vehicles moving in or out.',
+    scope:
+      'On the bundled 14-second clip the counts match those from Ultralytics’ ByteTrack in Python: 3 cars and 1 truck in, 1 car out. No accuracy has been measured. The tracker is simpler than ByteTrack, so vehicles that hide each other can swap identities. Only the first 60 seconds of a video are analysed.',
+    nextIteration:
+      'Label several videos, measure counting accuracy by vehicle class and handle vehicles that hide each other.',
+    metrics: [
+      { label: 'Model', value: 'YOLOv8n' },
+      { label: 'Sample clip, in', value: '3 cars, 1 truck' },
+      { label: 'Sample clip, out', value: '1 car' },
+      { label: 'Measured accuracy', value: 'None' },
+    ],
+    tech: ['JavaScript', 'ONNX Runtime Web', 'YOLOv8n', 'WebGPU', 'Web Workers'],
+    architectureDetails: [
+      {
+        title: 'Keep the video on the device',
+        description:
+          'Detection runs in the browser, so there is no upload and no inference server.',
+      },
+      {
+        title: 'Write a small tracker',
+        description:
+          'Boxes are matched between frames by overlap and speed, which is enough to follow a vehicle up to the line.',
+      },
+      {
+        title: 'Check against Python',
+        description:
+          'A test replays saved detections and expects the same counts that ByteTrack gave on the sample clip.',
+      },
+    ],
+    stages: [
+      {
+        step: '01',
+        tag: 'VIDEO INPUT',
+        title: 'Read frames',
+        desc: 'The page takes the sample clip or your own video and analyses every second frame of a 25 fps video.',
+      },
+      {
+        step: '02',
+        tag: 'DETECTION',
+        title: 'YOLOv8n in the browser',
+        desc: 'The ONNX model finds cars, motorcycles, buses and trucks in each analysed frame.',
+      },
+      {
+        step: '03',
+        tag: 'TRACKING',
+        title: 'Follow each vehicle',
+        desc: 'The tracker keeps an identity for each box across frames, including short gaps.',
+      },
+      {
+        step: '04',
+        tag: 'COUNTING',
+        title: 'Count line crossings',
+        desc: 'A vehicle is counted in when its centre moves down over the line, and out when it moves up.',
       },
     ],
   },
   {
     slug: 'check-inn',
     title: 'Check INN, Chill Out',
-    subtitle: 'A hotel discovery and booking interface prototype',
-    category: 'Frontend Engineering',
+    subtitle: 'A hotel booking demo with guest and owner accounts',
+    category: 'Full-Stack Web',
     year: '2024',
     featured: false,
     image: '/Hotel.jpg',
     github: 'https://github.com/Abdullahar990/check-inn-chill-out',
     sourceLabel: 'View repository',
+    live: [{ label: 'Live demo', url: 'https://abdullah-check-inn.vercel.app' }],
     summary:
-      'A Next.js interface prototype for exploring hotel listings, viewing room details and entering booking or property information, with reusable guest and owner components.',
-    overviewTitle: 'Make the journey from browsing to booking clear.',
+      'A hotel booking demo built with Next.js and Supabase. Guests book and cancel stays, owners manage hotels, and the database blocks double booking. The hotels are made up.',
+    overviewTitle: 'Let the database enforce the booking rules.',
     overview:
-      'Hotel interfaces serve two different audiences: guests looking for a stay and owners presenting a property. This project explores both journeys through a set of Next.js and React screens. Shared navigation, image galleries and form components keep the experience consistent, while CSS Modules give each view its own layout.',
+      'Visitors can browse hotels without an account, then start a temporary account as a guest or an owner. Data lives in Supabase Postgres with row level security on every table. A Postgres exclusion constraint stops two confirmed stays from overlapping in one room, and this is tested with simultaneous requests.',
     scope:
-      'This is a frontend prototype with sample listings and local form state. It demonstrates the interface and navigation; it does not process payments or persist hotel reservations.',
-    nextIteration:
-      'Connect the screens to a property and availability API, then add accessible form validation and test the complete reservation journey.',
+      'This is a demo: no real bookings or payments. Payment is simulated and no card details are asked for. Temporary accounts and their data are deleted after 24 hours. There is no photo upload, and hotels an owner adds are visible only to that account.',
+    nextIteration: 'Add photo upload for owners and keep accounts that can be signed into again.',
     metrics: [
-      { label: 'Framework', value: 'Next.js + React' },
-      { label: 'Styling', value: 'CSS Modules' },
-      { label: 'User journeys', value: 'Guest + owner' },
-      { label: 'Project scope', value: 'UI prototype' },
+      { label: 'Database', value: 'Supabase Postgres' },
+      { label: 'Roles', value: 'Guest + owner' },
+      { label: 'Double booking', value: 'Blocked by constraint' },
+      { label: 'Demo accounts', value: 'Deleted after 24 h' },
     ],
-    tech: ['Next.js', 'React', 'HTML5', 'CSS Modules', 'JavaScript'],
+    tech: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'CSS Modules'],
     architectureDetails: [
       {
-        title: 'Reuse the shared pieces',
+        title: 'Put access rules in the database',
         description:
-          'Navigation, category controls, image galleries and user details live in reusable components, keeping repeated screens consistent and easier to maintain.',
+          'Row level security limits what anonymous visitors, guests and owners can read or change.',
       },
       {
-        title: 'Design for both audiences',
+        title: 'Prevent double booking with a constraint',
         description:
-          'Guest screens focus on listings, room details and the booking journey. Owner screens focus on property information and the form for adding a hotel.',
+          'An exclusion constraint rejects overlapping confirmed stays in a room, even when requests arrive together.',
       },
       {
-        title: 'Keep form state local',
-        description:
-          'React state manages property fields, facility selections and image previews, allowing the owner interface to be explored before a backend is connected.',
+        title: 'Collect no card data',
+        description: 'The payment step is simulated and has no card fields.',
       },
     ],
     stages: [
       {
         step: '01',
         tag: 'DISCOVERY',
-        title: 'Browse sample hotel listings',
-        desc: 'A listing grid combines destination photos, nightly prices and ratings. Category navigation gives guests another route into the available screens.',
+        title: 'Browse hotels',
+        desc: 'Anyone can browse and filter the made-up hotels without an account.',
       },
       {
         step: '02',
-        tag: 'ROOM DETAILS',
-        title: 'Inspect a property',
-        desc: 'A room detail page brings the photo gallery, amenities, guest capacity and sample booking information into one view.',
+        tag: 'ACCOUNT',
+        title: 'Start as guest or owner',
+        desc: 'A temporary account is created from a username, with one of two roles.',
       },
       {
         step: '03',
-        tag: 'BOOKING INTERFACE',
-        title: 'Continue to the reservation screens',
-        desc: 'The reserve action leads into the booking and payment interface. These screens demonstrate the proposed guest journey using sample data.',
+        tag: 'BOOKING',
+        title: 'Book or cancel a stay',
+        desc: 'A database function makes the booking, and the exclusion constraint rejects an overlap.',
       },
       {
         step: '04',
-        tag: 'OWNER INTERFACE',
-        title: 'Enter property details',
-        desc: 'An owner form collects hotel information, facility selections and image previews in local state, ready for a future API integration.',
-      },
-    ],
-  },
-  {
-    slug: 'disease-prediction',
-    title: 'Disease Prediction System',
-    subtitle: 'A symptom classification experiment with KNN and Flask',
-    category: 'Machine Learning & Flask',
-    year: '2023',
-    featured: false,
-    image: '/DPA.jpg',
-    github: 'https://github.com/Abdullahar990/Disease-Prediction-App',
-    sourceLabel: 'View repository',
-    summary:
-      'A machine learning demonstration that converts selected symptoms into a binary feature vector and returns a K-Nearest Neighbors prediction through a Flask interface.',
-    overviewTitle: 'Connect a trained model to a usable interface.',
-    overview:
-      'This project follows a model from tabular training data to a small web application. A K-Nearest Neighbors classifier uses ten neighbors to classify symptom vectors. The training script compares feature subsets by removing a symptom, retraining and measuring the change in score. Flask loads the saved model and maps the selected symptoms into the same feature order used during training.',
-    scope:
-      'The application returns a predicted dataset label. It is a machine learning demonstration, without clinical validation or a medical diagnosis workflow.',
-    nextIteration:
-      'Use a separate validation split for feature selection, reserve the test set for final evaluation, and make model uncertainty and dataset limitations clearer in the interface.',
-    metrics: [
-      { label: 'Classifier', value: 'KNN · 10 neighbors' },
-      { label: 'Feature evaluation', value: 'Removal + retraining' },
-      { label: 'Serving layer', value: 'Python / Flask' },
-      { label: 'Data preparation', value: 'NumPy / Pandas' },
-    ],
-    tech: ['Python', 'Scikit-learn', 'Flask', 'NumPy', 'Pandas'],
-    architectureDetails: [
-      {
-        title: 'Evaluate the symptom features',
-        description:
-          'The training script removes individual features and retrains the classifier to compare scores, then saves a model trained on a selected symptom subset.',
-      },
-      {
-        title: 'Start with a simple classifier',
-        description:
-          'K-Nearest Neighbors with ten neighbors provides a straightforward baseline for comparing the binary symptom input against labeled training examples.',
-      },
-      {
-        title: 'Match training and serving inputs',
-        description:
-          'A saved feature list defines the input order. The Flask endpoint builds a matching binary vector, loads the model with joblib and returns one predicted label.',
-      },
-    ],
-    stages: [
-      {
-        step: '01',
-        tag: 'DATA PREPARATION',
-        title: 'Build the symptom matrix',
-        desc: 'Pandas separates symptom features from the target label in the training and testing CSV files, preparing the inputs for a KNN classifier.',
-      },
-      {
-        step: '02',
-        tag: 'FEATURE EVALUATION',
-        title: 'Compare reduced feature sets',
-        desc: 'The script removes a feature, retrains and compares its score. A selected subset is used to train the saved model and export the symptom list.',
-      },
-      {
-        step: '03',
-        tag: 'CLASSIFICATION',
-        title: 'KNN with ten neighbors',
-        desc: 'Selected symptoms become a binary input vector. The classifier compares it with labeled training examples and chooses a predicted class.',
-      },
-      {
-        step: '04',
-        tag: 'WEB RESPONSE',
-        title: 'Return the model prediction',
-        desc: 'The Flask prediction endpoint returns a JSON response containing the predicted label for the symptom selection.',
+        tag: 'OWNER TOOLS',
+        title: 'Manage hotels',
+        desc: 'Owners add, edit and delete their hotels and see the stays at them.',
       },
     ],
   },
   {
     slug: 'spare-parts',
     title: 'Spare Parts Management',
-    subtitle: 'A PHP and MySQL interface for inventory records',
+    subtitle: 'An inventory app ported from PHP to Next.js and Supabase',
     category: 'Full-Stack Systems & SQL',
     year: '2023',
     featured: false,
     image: '/Spare.jpg',
     github: 'https://github.com/Abdullahar990/Spare-Parts-Management-System',
     sourceLabel: 'View repository',
+    live: [{ label: 'Live demo', url: 'https://abdullah-spare-parts.vercel.app' }],
     summary:
-      'A PHP and MySQL application for managing product, supplier and user records, with table views, database operations and a dashboard of record counts.',
-    overviewTitle: 'Bring day-to-day inventory records into one place.',
+      'A port of a PHP and MySQL inventory app to Next.js and Supabase. Each visitor gets a private copy of made-up products and suppliers to edit.',
+    overviewTitle: 'Move the app and close its old holes.',
     overview:
-      'Inventory work depends on keeping products, suppliers and users easy to find and update. This project brings those records into a PHP application backed by MySQL. PDO handles database access, separate pages support record operations, and a dashboard summarizes the number of users, products and suppliers.',
+      'The original PHP and MySQL application is kept in legacy-php/. The port manages products and suppliers in Supabase Postgres. Starting the demo creates an anonymous account with its own sample data, and row level security keeps each visitor’s rows separate. The dashboard shows counts, low stock, total stock value and a stock chart.',
     scope:
-      'The repository demonstrates inventory record management and database-backed views. Authentication and input handling would need further review before using it in a live warehouse.',
-    nextIteration:
-      'Strengthen account lookup, authorization and input validation, then add stock movement history and verified low-stock reporting.',
+      'This is a demo with made-up data, deleted after 24 hours. The old login checked only the password and delete.php put the table name into SQL; both are gone. The Users page and image upload were not ported.',
+    nextIteration: 'Add a history of stock movements.',
     metrics: [
-      { label: 'Backend', value: 'PHP / PDO' },
-      { label: 'Database', value: 'MySQL' },
-      { label: 'Records', value: 'Products + suppliers' },
-      { label: 'Dashboard', value: 'SQL counts' },
+      { label: 'Database', value: 'Supabase Postgres' },
+      { label: 'Isolation', value: 'Row level security' },
+      { label: 'Demo data', value: 'Private per visitor' },
+      { label: 'Original', value: 'PHP + MySQL' },
     ],
-    tech: ['PHP', 'MySQL', 'PDO', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
+    tech: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'PHP (original)'],
     architectureDetails: [
       {
-        title: 'Use a relational data model',
+        title: 'Give every row an owner',
         description:
-          'MySQL stores the product, supplier and user records. PHP pages read those relationships to present product details and their associated suppliers.',
+          'Each table has an owner id and row level security, so a visitor can only read and change their own rows.',
       },
       {
-        title: 'Keep database access explicit',
-        description:
-          'PDO is used for database queries, including prepared statements for record lookups and updates. The project also uses password verification against stored hashes.',
+        title: 'Save related records together',
+        description: 'One database function saves a product and its suppliers in a single step.',
       },
       {
-        title: 'Give operations a clear overview',
+        title: 'Remove the unsafe parts',
         description:
-          'A dashboard runs SQL count queries for users, products and suppliers, then displays those totals in a chart alongside links to the record management views.',
+          'The password-only login and the delete script that built SQL from a table name were not carried over.',
       },
     ],
     stages: [
       {
         step: '01',
-        tag: 'SESSION ENTRY',
-        title: 'Open the management interface',
-        desc: 'A PHP login flow verifies a password against stored hashes and establishes a session used to access the management pages.',
+        tag: 'START',
+        title: 'Create a private demo',
+        desc: 'An anonymous account is created and filled once with made-up sample data.',
       },
       {
         step: '02',
-        tag: 'DATABASE ACCESS',
-        title: 'Read product & supplier records',
-        desc: 'PDO queries retrieve the data needed for product, supplier and user views, with related records combined in the interface.',
+        tag: 'RECORDS',
+        title: 'Manage products & suppliers',
+        desc: 'Visitors add, edit, search and delete records, and link products to suppliers.',
       },
       {
         step: '03',
-        tag: 'RECORD OPERATIONS',
-        title: 'Manage the inventory catalog',
-        desc: 'Dedicated pages provide forms and table actions for adding, viewing, updating or deleting the records supported by the application.',
+        tag: 'DASHBOARD',
+        title: 'See stock at a glance',
+        desc: 'Counts, low stock, total stock value and a chart summarise the data.',
       },
       {
         step: '04',
-        tag: 'DASHBOARD SUMMARY',
-        title: 'Show current record counts',
-        desc: 'SQL count queries summarize users, products and suppliers. A dashboard chart presents those totals for a quick overview.',
+        tag: 'CLEANUP',
+        title: 'Delete old demos',
+        desc: 'An hourly job removes anonymous accounts older than 24 hours, with their data.',
+      },
+    ],
+  },
+  {
+    slug: 'health-appointments',
+    title: 'Health Appointments',
+    subtitle: 'A clinic booking demo with a private clinic per visitor',
+    category: 'Full-Stack Web',
+    year: '2025',
+    featured: false,
+    image: '/health-appointments.png',
+    github: 'https://github.com/Abdullahar990/Health_management_App',
+    sourceLabel: 'View repository',
+    live: [{ label: 'Live demo', url: 'https://abdullah-health-demo.vercel.app' }],
+    summary:
+      'A clinic appointment demo built with Next.js and Supabase. Each visitor gets a private clinic with made-up doctors and patients, and can act as patient and admin.',
+    overviewTitle: 'Rebuild a booking app so it can be tried safely.',
+    overview:
+      'The earlier version used MySQL, stored passwords in plain text and had API routes that never loaded. It now uses Supabase with no passwords. A visitor enters a name, gets a private demo clinic, books and reschedules appointments, and manages doctors as the admin. A unique constraint allows one appointment per doctor, date and time.',
+    scope:
+      'This is a student demo, not a health service: do not enter real health information. Accounts and their clinics are deleted after 24 hours. It sends no email or SMS messages. The database counts days in UTC.',
+    nextIteration: 'Handle each visitor’s time zone when checking dates.',
+    metrics: [
+      { label: 'Database', value: 'Supabase Postgres' },
+      { label: 'Double booking', value: 'Unique constraint' },
+      { label: 'Demo clinic', value: 'Private per visitor' },
+      { label: 'Slot length', value: '30 minutes' },
+    ],
+    tech: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'Row Level Security'],
+    architectureDetails: [
+      {
+        title: 'Separate visitors',
+        description: 'Row level security limits every row to the account that owns it.',
+      },
+      {
+        title: 'Change appointments through functions',
+        description: 'Booking, rescheduling and check-in go through database functions.',
+      },
+      {
+        title: 'Block double booking',
+        description:
+          'A unique constraint on doctor, date and time rejects a second booking for the same slot.',
+      },
+    ],
+    stages: [
+      {
+        step: '01',
+        tag: 'START',
+        title: 'Get a private clinic',
+        desc: 'Entering a name creates a temporary account with made-up doctors and patients.',
+      },
+      {
+        step: '02',
+        tag: 'BOOKING',
+        title: 'Find a doctor and book',
+        desc: 'Patients search doctors and pick a half-hour slot.',
+      },
+      {
+        step: '03',
+        tag: 'CHANGES',
+        title: 'Reschedule, check in or cancel',
+        desc: 'Patients manage their appointments and read notifications.',
+      },
+      {
+        step: '04',
+        tag: 'ADMIN',
+        title: 'Manage the clinic',
+        desc: 'The admin view lists patients, edits doctors and deletes appointments.',
+      },
+    ],
+  },
+  {
+    slug: 'disease-prediction',
+    title: 'Disease Prediction System',
+    subtitle: 'A symptom classification demo with KNN and Flask',
+    category: 'Machine Learning & Flask',
+    year: '2023',
+    featured: false,
+    image: '/DPA.jpg',
+    github: 'https://github.com/Abdullahar990/Disease-Prediction-App',
+    sourceLabel: 'View repository',
+    live: [{ label: 'Live demo', url: 'https://abdullah-disease-demo.vercel.app' }],
+    summary:
+      'You tick symptoms and a k-nearest neighbours model shows which condition label in its training data is closest. A student demo, not medical advice.',
+    overviewTitle: 'Show what the model can and cannot say.',
+    overview:
+      'A K-Nearest Neighbors classifier with 10 neighbours compares 74 yes/no symptoms with its training rows and returns one of 41 labels, through a Flask app. If none of the winning label’s training rows contain any ticked symptom, the page shows no clear match instead of a label.',
+    scope:
+      'This is not medical advice or a diagnosis. The 4,920 training rows contain only 152 distinct ones. No accuracy figure is saved in the repository, and the features were chosen using the test set.',
+    nextIteration:
+      'Get the data needed to retrain, use a separate validation split for feature selection and report accuracy on unseen rows.',
+    metrics: [
+      { label: 'Classifier', value: 'KNN · 10 neighbours' },
+      { label: 'Training rows / distinct', value: '4,920 / 152' },
+      { label: 'Symptoms / labels', value: '74 / 41' },
+      { label: 'Saved accuracy', value: 'None' },
+    ],
+    tech: ['Python', 'Scikit-learn', 'Flask', 'NumPy', 'Pandas'],
+    architectureDetails: [
+      {
+        title: 'Start with a simple classifier',
+        description:
+          'K-Nearest Neighbors returns the most common label among the 10 closest training rows.',
+      },
+      {
+        title: 'Match training and serving inputs',
+        description:
+          'A saved feature list fixes the order of the 74 zeros and ones given to the model.',
+      },
+      {
+        title: 'Refuse an empty match',
+        description:
+          'When the winning label shares no ticked symptom, the app says there is no clear match.',
+      },
+    ],
+    stages: [
+      {
+        step: '01',
+        tag: 'SELECTION',
+        title: 'Tick symptoms',
+        desc: 'The page offers the symptoms the model was trained on.',
+      },
+      {
+        step: '02',
+        tag: 'INPUT VECTOR',
+        title: 'Build 74 yes/no values',
+        desc: 'The selection becomes a list of zeros and ones in the training order.',
+      },
+      {
+        step: '03',
+        tag: 'CLASSIFICATION',
+        title: 'KNN with 10 neighbours',
+        desc: 'The model finds the closest training rows and takes the most common label.',
+      },
+      {
+        step: '04',
+        tag: 'WEB RESPONSE',
+        title: 'Show the label or no match',
+        desc: 'The page shows the label and how many neighbours had it, or says there is no clear match.',
       },
     ],
   },
@@ -287,10 +438,14 @@ export const projectsData = [
     year: '2025',
     featured: false,
     image: '/forest-samples.jpg',
-    imageAlt:
-      'Ten test samples in four columns: aerial image, ground truth mask, mask predicted by the model trained from scratch, and the transfer model output, which is one flat black square in every row.',
-    imageCaption:
-      'Saved notebook output. Each row shows the input, the ground truth, the scratch model and the transfer model. In the masks, white is forest. The transfer column is a single value in every sample; the plot draws a constant image as black, and the test metrics show that value is forest.',
+    figure: {
+      src: '/forest-samples.jpg',
+      width: 1100,
+      height: 1976,
+      alt: 'Ten test samples in four columns: aerial image, ground truth mask, mask predicted by the model trained from scratch, and the transfer model output, which is one flat black square in every row.',
+      caption:
+        'Saved notebook output. Each row shows the input, the ground truth, the scratch model and the transfer model. In the masks, white is forest. The transfer column is a single value in every sample; the plot draws a constant image as black, and the test metrics show that value is forest.',
+    },
     github: 'https://github.com/Abdullahar990/Forest_Segmentation',
     sourceLabel: 'View repository',
     summary:
@@ -419,6 +574,74 @@ export const projectsData = [
         tag: 'VOTING',
         title: 'Keep the most common read',
         desc: 'Once a track has 100 reads, the most frequent text is reported and drawn on that frame.',
+      },
+    ],
+  },
+  {
+    slug: 'campus-polls',
+    title: 'Campus Polls',
+    subtitle: 'A React polling demo that runs in the browser',
+    category: 'Frontend Engineering',
+    year: '2026',
+    featured: false,
+    image: '/campus-polls.png',
+    github: 'https://github.com/Abdullahar990/Poll-Creation-App',
+    sourceLabel: 'View repository',
+    live: [{ label: 'Live demo', url: 'https://abdullah-polls.vercel.app' }],
+    summary:
+      'Create a poll with four options, vote once per poll and watch the results until a 5-minute timer closes it. Everything stays in your browser.',
+    overviewTitle: 'A polling flow with no server.',
+    overview:
+      'A React app with Redux Toolkit for state. Visitors continue as a guest, create polls, vote and watch results. Polls, votes and timers are saved in the browser.',
+    scope:
+      'There is no backend, so polls and votes are not shared with other people. One vote per poll is enforced per browser only, and clearing site data resets it.',
+    nextIteration: 'Add a backend so people can vote in the same poll.',
+    metrics: [
+      { label: 'State', value: 'Redux Toolkit' },
+      { label: 'Options per poll', value: '4' },
+      { label: 'Poll length', value: '5 minutes' },
+      { label: 'Backend', value: 'None' },
+    ],
+    tech: ['React', 'Redux Toolkit', 'JavaScript', 'localStorage'],
+    architectureDetails: [
+      {
+        title: 'Keep state in one store',
+        description: 'Redux Toolkit holds the polls and votes that the views read.',
+      },
+      {
+        title: 'Persist in the browser',
+        description: 'Saved data lets polls and timers survive a reload.',
+      },
+      {
+        title: 'State the limit',
+        description:
+          'The vote limit works per browser, which suits a demo and not a real election.',
+      },
+    ],
+    stages: [
+      {
+        step: '01',
+        tag: 'ENTRY',
+        title: 'Continue as guest',
+        desc: 'No account is needed to try the app.',
+      },
+      {
+        step: '02',
+        tag: 'CREATE',
+        title: 'Write a poll',
+        desc: 'A poll has a question and four options.',
+      },
+      {
+        step: '03',
+        tag: 'VOTE',
+        title: 'Vote once',
+        desc: 'The app accepts one vote per poll in each browser.',
+      },
+      {
+        step: '04',
+        tag: 'CLOSE',
+        title: 'Watch the timer',
+        desc: 'Results are visible until the 5-minute timer closes the poll.',
       },
     ],
   },

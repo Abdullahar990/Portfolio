@@ -56,17 +56,6 @@ export function publicUrl(path: string): string | undefined {
   return productionUrl ? new URL(path, productionUrl).href : undefined;
 }
 
-const descriptions: Record<string, string> = {
-  guardiansense:
-    'Guardian Sense: an on-device accident and fall detection project using smartphone sensors, machine learning and real-time emergency dashboards.',
-  'check-inn':
-    'Check INN, Chill Out: a responsive Next.js hotel booking interface with guest search, room details and an owner-facing property form.',
-  'disease-prediction':
-    'Disease Prediction System: a Python and Flask symptom prediction project using a K-Nearest Neighbors classifier, Pandas and Scikit-learn.',
-  'spare-parts':
-    'Spare Parts Management: a PHP and MySQL inventory project with authentication, supplier records and stock management interfaces.',
-};
-
 export function pageMetadata({
   title,
   description,
@@ -110,7 +99,7 @@ export function pageMetadata({
 export function projectMetadata(project: Project): Metadata {
   return pageMetadata({
     title: `${project.title} — Case Study | ${site.name}`,
-    description: descriptions[project.slug] ?? project.summary,
+    description: project.summary,
     path: `/projects/${project.slug}`,
     imageSlug: project.slug,
   });

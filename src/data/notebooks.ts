@@ -116,6 +116,13 @@ export const notebookGroups = [
     title: 'Small programs',
     entries: [
       {
+        name: 'To-Do-List',
+        description:
+          'A to-do list in plain JavaScript with priorities and countdowns, saved in the browser.',
+        tools: 'HTML, CSS, JavaScript',
+        live: 'https://abdullah-todo-list.vercel.app',
+      },
+      {
         name: 'Snake-Game-in-Python',
         description: 'The classic snake game in a desktop window.',
         tools: 'Python, Tkinter',

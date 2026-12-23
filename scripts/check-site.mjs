@@ -19,11 +19,14 @@ const indexable =
 const routes = [
   '/',
   '/projects/guardiansense',
+  '/projects/vehicle-counter',
   '/projects/check-inn',
-  '/projects/disease-prediction',
   '/projects/spare-parts',
+  '/projects/health-appointments',
+  '/projects/disease-prediction',
   '/projects/forest-segmentation',
   '/projects/license-plate',
+  '/projects/campus-polls',
   '/projects/face-mask',
   '/notebooks',
 ];

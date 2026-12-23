@@ -99,6 +99,19 @@ export default function NotebooksPage() {
                       </h3>
                       <p>{entry.description}</p>
                       <p className="project-stack">{entry.tools}</p>
+                      {'live' in entry && entry.live && (
+                        <div>
+                          <a
+                            className="text-link"
+                            href={entry.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Live demo of ${entry.name}`}
+                          >
+                            Live demo <ArrowUpRight size={16} aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
                       <a
                         className="text-link"
                         href={`https://github.com/Abdullahar990/${entry.name}`}

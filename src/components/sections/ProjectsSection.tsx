@@ -12,8 +12,8 @@ export default function ProjectsSection() {
     <section id="projects" className="section shell">
       <SectionHeading number="01" label="Selected work" title="Ideas, put to work.">
         <p>
-          A selection of systems I’ve built — from sensing an impact to making a booking. Each one
-          solves a different kind of problem.
+          Projects I built or helped build, strongest first. Many have a live demo you can try in
+          your browser.
         </p>
       </SectionHeading>
       <article className="featured-project">
@@ -27,10 +27,12 @@ export default function ProjectsSection() {
               <ArrowUpRight size={32} aria-hidden="true" />
             </Link>
           </h3>
-          <p className="project-subtitle">Intelligence that responds when it matters.</p>
+          <p className="project-subtitle">
+            Accident detection on the phone, response portals on the web.
+          </p>
           <p className="project-description">
-            Smartphone sensors and on-device machine learning connected to three response portals. A
-            complete path from detecting unusual motion to sharing an incident.
+            A team project connecting phone sensors and on-device models to three response portals.
+            Results are weak on uncontrolled driving, so it is not ready for real use.
           </p>
           <dl className="project-metrics">
             {featured.metrics.slice(0, 3).map((metric) => (
@@ -45,6 +47,17 @@ export default function ProjectsSection() {
             <Link className="text-link" href={`/projects/${featured.slug}`}>
               Read the case study <ArrowRight size={17} aria-hidden="true" />
             </Link>
+            {featured.live && (
+              <a
+                className="text-link"
+                href={featured.live[0].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Live demo of ${featured.title}`}
+              >
+                Live demo <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
         <Link className="featured-project-image" href={`/projects/${featured.slug}`}>
@@ -61,7 +74,7 @@ export default function ProjectsSection() {
             loading="eager"
             quality={85}
           />
-          <span className="image-caption">FROM SENSOR DATA TO REAL-TIME RESPONSE</span>
+          <span className="image-caption">FROM SENSOR DATA TO INCIDENT RECORD</span>
         </Link>
       </article>
       <div className="project-list">
@@ -97,6 +110,17 @@ export default function ProjectsSection() {
                 </h3>
                 <p>{project.summary}</p>
                 <span className="project-stack">{project.tech.slice(0, 4).join(' · ')}</span>
+                {project.live && (
+                  <a
+                    className="text-link"
+                    href={project.live[0].url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Live demo of ${project.title}`}
+                  >
+                    Live demo <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                )}
               </div>
               <Link
                 className="project-open"
