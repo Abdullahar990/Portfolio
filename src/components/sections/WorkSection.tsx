@@ -5,7 +5,10 @@ export default function WorkSection() {
   return (
     <section id="work" className="section shell">
       <SectionHeading number="03" label="Experience" title="Learning by building.">
-        <p>Different teams, different challenges. The same commitment to making the work useful.</p>
+        <p>
+          Different teams, different challenges. The same commitment to making the work useful.
+          Figures are as reported in each role.
+        </p>
       </SectionHeading>
       <div className="experience-list">
         {experiences.map((entry) => (
