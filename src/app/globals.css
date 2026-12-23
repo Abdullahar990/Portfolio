@@ -160,8 +160,7 @@ img {
   letter-spacing: -0.08em;
 }
 /* The rust dot is part of the mark, drawn rather than typed: text on glass is ink only. */
-.wordmark span,
-.case-wordmark span {
+.wordmark i {
   display: inline-block;
   width: 0.17em;
   height: 0.17em;
@@ -573,38 +572,45 @@ img {
   line-height: 1.9;
   color: var(--ink-dim);
 }
+/* The desktop picture runs to the outer edge; the phone picture overlaps its inner lower corner. */
 .featured-project-image {
   display: flex;
   align-items: center;
-  padding: 28px;
+  padding-left: 32px;
   background: #d6dacf;
+}
+.featured-project + .featured-project .featured-project-image {
+  padding: 0 32px 0 0;
 }
 .featured-shot {
   position: relative;
   display: block;
   width: 100%;
+  padding-bottom: 17%;
 }
 .featured-shot img {
   display: block;
   width: 100%;
   height: auto;
+  box-shadow: 0 14px 34px -10px rgb(36 41 34 / 0.35);
+}
+.featured-shot .featured-shot-phone {
+  position: absolute;
+  bottom: 0;
+  left: -14px;
+  width: 25%;
   border: 1px solid var(--surface-border);
 }
-.image-chip {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  padding: 7px 14px;
-  border-radius: var(--pill);
-  font-family: var(--font-jetbrains-mono);
-  font-size: 11px;
+.featured-project + .featured-project .featured-shot-phone {
+  left: auto;
+  right: -14px;
 }
 .project-list {
   margin-top: 18px;
 }
 .project-row {
   display: grid;
-  grid-template-columns: 30px 210px 1fr 48px;
+  grid-template-columns: 30px 320px 1fr 48px;
   gap: 28px;
   padding: 30px 0;
   align-items: center;
@@ -1032,11 +1038,28 @@ img {
   .featured-project-copy {
     padding: 27px;
   }
+  .featured-project,
+  .featured-project + .featured-project {
+    grid-template-columns: 1fr;
+  }
+  .featured-project-image {
+    order: -1;
+  }
+  .featured-project-image,
+  .featured-project + .featured-project .featured-project-image {
+    padding: 0;
+  }
+  .featured-shot {
+    padding-bottom: 0;
+  }
+  .featured-shot .featured-shot-phone {
+    display: none;
+  }
   .featured-project h3 {
     font-size: 33px;
   }
   .project-row {
-    grid-template-columns: 24px 180px 1fr 45px;
+    grid-template-columns: 24px 260px 1fr 45px;
     gap: 20px;
   }
   .about-layout {
@@ -1123,13 +1146,6 @@ img {
   .section-intro {
     max-width: 420px;
   }
-  .featured-project,
-  .featured-project + .featured-project {
-    grid-template-columns: 1fr;
-  }
-  .featured-project-image {
-    order: -1;
-  }
   .featured-project-copy {
     padding: 30px;
   }
@@ -1144,7 +1160,7 @@ img {
     flex-wrap: wrap;
   }
   .project-row {
-    grid-template-columns: 150px 1fr 44px;
+    grid-template-columns: 220px 1fr 44px;
     gap: 20px;
   }
   .project-index {
@@ -1301,9 +1317,6 @@ img {
   }
   .featured-project-copy {
     padding: 25px 21px;
-  }
-  .featured-project-image {
-    padding: 14px;
   }
   .featured-project h3 {
     font-size: 34px;
@@ -1503,12 +1516,6 @@ img {
 }
 
 /* Editorial case studies: narrative first, lightweight technical figures. */
-.case-wordmark {
-  font-family: var(--font-space-grotesk);
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.08em;
-}
 .case-intro h1 span {
   color: var(--signal);
 }
@@ -2133,7 +2140,7 @@ img {
   align-items: start;
   padding-block: 50px;
 }
-.not-found .case-wordmark {
+.not-found .wordmark {
   margin-bottom: 60px;
 }
 .not-found .eyebrow {
@@ -2238,9 +2245,6 @@ img {
 }
 .notebook-figure {
   margin-bottom: 16px;
-}
-.case-topbar .case-wordmark {
-  gap: 0;
 }
 @media (max-width: 599px) {
   .featured-project .project-metrics {

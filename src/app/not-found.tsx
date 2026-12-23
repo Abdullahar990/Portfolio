@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import Wordmark from '@/components/ui/Wordmark';
 
 export default function NotFound() {
   return (
     <main className="not-found shell">
-      <Link className="case-wordmark" href="/" aria-label="ma. — Muhammad Abdullah home">
-        ma
-        <span aria-hidden="true" />
-      </Link>
+      <Wordmark />
       <p className="eyebrow">404 / Page not found</p>
       <h1>This page took a different path.</h1>
       <p>

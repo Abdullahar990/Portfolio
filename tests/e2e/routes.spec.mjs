@@ -6,7 +6,8 @@ test('every internal link and image answers, on every page', async ({ page, requ
   const seen = ['/'];
   for (const path of seen) {
     await page.goto(path);
-    for (const image of await page.locator('img').all()) {
+    // The pictures phones leave out are still asked for by expectLinks below.
+    for (const image of await page.locator('img:visible').all()) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((el) => el.complete && el.naturalWidth)).toBeTruthy();
     }

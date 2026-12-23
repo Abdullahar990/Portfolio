@@ -7,6 +7,7 @@ import ArchitectureFlow from '@/components/projects/ArchitectureFlow';
 import ProjectCover from '@/components/projects/ProjectCover';
 import JsonLd from '@/components/ui/JsonLd';
 import { projectMetadata, projectStructuredData } from '@/lib/site';
+import Wordmark from '@/components/ui/Wordmark';
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -33,10 +34,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <Link href="/#projects">
           <ArrowLeft size={15} aria-hidden="true" /> Selected work
         </Link>
-        <Link className="case-wordmark" href="/" aria-label="ma. — Muhammad Abdullah home">
-          ma
-          <span aria-hidden="true" />
-        </Link>
+        <Wordmark />
         <a href={project.github} target="_blank" rel="noopener noreferrer">
           {project.sourceLabel} <ArrowUpRight size={15} aria-hidden="true" />
         </a>

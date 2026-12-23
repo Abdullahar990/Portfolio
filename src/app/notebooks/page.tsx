@@ -10,6 +10,7 @@ import { pageMetadata, projectStructuredData, site } from '@/lib/site';
 const title = 'Notebooks & small programs';
 const description =
   'Notebooks and small programs by Muhammad Abdullah: object detection, neural networks, classical computer vision and a few Python and web exercises.';
+import Wordmark from '@/components/ui/Wordmark';
 
 export const metadata = pageMetadata({
   title: `${title} | ${site.name}`,
@@ -28,10 +29,7 @@ export default function NotebooksPage() {
         <Link href="/#projects">
           <ArrowLeft size={15} aria-hidden="true" /> Selected work
         </Link>
-        <Link className="case-wordmark" href="/" aria-label="ma. — Muhammad Abdullah home">
-          ma
-          <span aria-hidden="true" />
-        </Link>
+        <Wordmark />
         <a href={site.github} target="_blank" rel="noopener noreferrer">
           GitHub <ArrowUpRight size={15} aria-hidden="true" />
         </a>

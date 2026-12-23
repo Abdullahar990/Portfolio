@@ -59,12 +59,6 @@ export const notebookGroups = [
         description:
           'Compares Sobel gradients in each direction and their combined magnitude, then runs Canny edge detection.',
         tools: 'Python, OpenCV, NumPy',
-        image: {
-          src: '/notebooks/sobel.png',
-          width: 1606,
-          height: 289,
-          alt: 'Four plots of a cat photo: the grey original, the horizontal Sobel gradient, the vertical Sobel gradient, and the combined magnitude with edges light on black.',
-        },
       },
       {
         name: 'Thresh_Holding',

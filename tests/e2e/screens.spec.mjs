@@ -13,7 +13,8 @@ async function shot(page, name) {
   await expect(page).toHaveScreenshot(`${name}.png`);
 }
 const scrollTo = (page, selector) =>
-  page.locator(selector).evaluate((el) => window.scrollTo({ top: el.offsetTop, behavior: 'instant' }));
+  // As a jump to an anchor lands: under the bar, not behind it.
+  page.locator(selector).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
 
 test.describe('@screens', () => {
   // Reduced motion also leaves out the moving sculpture.

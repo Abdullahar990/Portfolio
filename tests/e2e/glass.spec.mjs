@@ -18,10 +18,8 @@ test('text on the bars keeps its contrast over black, white and busy backdrops',
 
 test('text on the picture labels keeps its contrast', async ({ page }) => {
   await page.goto('/');
-  for (const selector of ['.image-chip', '.portrait figcaption']) {
-    await page.locator(selector).first().scrollIntoViewIfNeeded();
-    await expectGlassContrast(page, selector);
-  }
+  await page.locator('.portrait figcaption').scrollIntoViewIfNeeded();
+  await expectGlassContrast(page, '.portrait figcaption');
 });
 
 test('text on the Pause button keeps its contrast', async ({ page, viewport }) => {

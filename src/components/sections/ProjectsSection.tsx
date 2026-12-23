@@ -61,11 +61,19 @@ export default function ProjectsSection() {
                 alt={project.shots!.desktop}
                 width={1600}
                 height={1000}
-                sizes="(max-width: 799px) calc(100vw - 80px), (max-width: 1279px) 48vw, 580px"
+                sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 64px), 600px"
                 loading={index === 0 ? 'eager' : 'lazy'}
                 quality={85}
               />
-              <span className="image-chip glass">{project.category}</span>
+              <Image
+                className="featured-shot-phone"
+                src={`/shots/${project.slug}-phone.webp`}
+                alt=""
+                width={780}
+                height={1688}
+                sizes="150px"
+                quality={85}
+              />
             </span>
           </Link>
         </article>
@@ -89,7 +97,7 @@ export default function ProjectsSection() {
                     src={picture}
                     alt={project.shots?.desktop ?? `${project.title} preview`}
                     fill
-                    sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 799px) 150px, (max-width: 1100px) 180px, 210px"
+                    sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 799px) 220px, (max-width: 1100px) 260px, 320px"
                     className="project-image"
                     quality={85}
                   />

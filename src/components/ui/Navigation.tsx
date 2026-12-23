@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import Wordmark from '@/components/ui/Wordmark';
 
 const links = [
   { label: 'Work', href: '#projects' },
@@ -57,10 +58,7 @@ export default function Navigation() {
   return (
     <header className="site-header">
       <nav className="shell nav-layout glass" data-refract aria-label="Main navigation">
-        <a className="wordmark" href="#home" aria-label="ma. — Muhammad Abdullah, home">
-          ma
-          <span aria-hidden="true" />
-        </a>
+        <Wordmark href="#home" />
         <span className="nav-role">
           Independent thinking.
           <br />

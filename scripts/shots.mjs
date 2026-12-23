@@ -9,7 +9,7 @@ const apps = [
   {
     slug: 'vehicle-counter',
     url: 'https://abdullah-vehicle-counter.vercel.app',
-    steps: [{ click: 'button:has-text("sample")' }, { wait: 30000 }],
+    steps: [{ click: 'button:has-text("sample")' }, { text: 'Done: ' }],
   },
   { slug: 'check-inn', url: 'https://abdullah-check-inn.vercel.app', steps: [] },
   {
@@ -61,7 +61,14 @@ try {
       await page.goto(app.url, { waitUntil: 'load', timeout: 90000 });
       await page.waitForTimeout(4000);
       for (const step of app.steps) {
-        if (step.wait) await page.waitForTimeout(step.wait);
+        if (step.text)
+          // The model download and the whole clip: the picture should show the result.
+          await page
+            .getByText(step.text)
+            .first()
+            .waitFor({ timeout: 240000 })
+            .catch(() => console.warn(`${app.slug}: "${step.text}" never appeared`));
+        else if (step.wait) await page.waitForTimeout(step.wait);
         else if (await page.locator(step.click).first().isVisible()) {
           await page.locator(step.click).first().click();
           await page.waitForTimeout(2500);

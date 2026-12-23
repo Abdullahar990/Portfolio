@@ -1,11 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {
-  WIDTHS,
-  expectAccessible,
-  expectLayout,
-  expectTouchTargets,
-  watch,
-} from '../checks.mjs';
+import { WIDTHS, expectAccessible, expectLayout, expectTouchTargets, watch } from '../checks.mjs';
 import { PAGES, allow404 } from './pages.mjs';
 
 for (const [name, path] of Object.entries(PAGES)) {
@@ -43,5 +37,49 @@ test('the bar stays put and the content runs underneath', async ({ page }) => {
     const bar = page.locator('[data-refract]');
     await expect(bar).toBeInViewport();
     expect((await bar.boundingBox()).y).toBeCloseTo(10, 0);
+  }
+});
+
+// The text itself is measured: a long word can spill out of its column while the boxes stay apart.
+test('the facts of the lead projects never overlap or leave their card', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    const bad = await page.evaluate(() =>
+      [...document.querySelectorAll('.featured-project-copy')].flatMap((card) => {
+        const box = card.getBoundingClientRect();
+        const texts = [...card.querySelectorAll('.project-metrics :is(dt, dd)')].map((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          return [el.textContent, [...range.getClientRects()]];
+        });
+        const hit = (a, b) =>
+          a.left < b.right - 1 &&
+          b.left < a.right - 1 &&
+          a.top < b.bottom - 1 &&
+          b.top < a.bottom - 1;
+        return texts.flatMap(([name, rects], i) => [
+          ...(rects.some((r) => r.left < box.left || r.right > box.right)
+            ? [`${name} leaves`]
+            : []),
+          ...texts
+            .slice(i + 1)
+            .filter(([, others]) => rects.some((a) => others.some((b) => hit(a, b))))
+            .map(([other]) => `${name} overlaps ${other}`),
+        ]);
+      }),
+    );
+    expect(bad, `at ${width}px`).toEqual([]);
+  }
+});
+
+test('a jump to a section leaves air under the bar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const id of ['projects', 'about', 'work']) {
+    await page.goto(`/#${id}`);
+    const bar = await page.locator('[data-refract]').boundingBox();
+    const label = await page.locator(`#${id} .eyebrow`).first().boundingBox();
+    expect(label.y - (bar.y + bar.height), id).toBeGreaterThanOrEqual(24);
   }
 });
