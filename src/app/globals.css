@@ -91,6 +91,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-space-grotesk), sans-serif;
+  text-wrap: balance;
   font-weight: 500;
 }
 img {
@@ -722,6 +723,7 @@ img {
   font-size: 11px;
 }
 .about-lead {
+  text-wrap: balance;
   font-family: var(--font-space-grotesk);
   font-size: 25px;
   line-height: 1.35;
