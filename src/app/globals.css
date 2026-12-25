@@ -1130,8 +1130,8 @@ img {
     margin-top: 20px;
   }
   .button {
-    font-size: 11px;
-    gap: 15px;
+    font-size: 14px;
+    gap: 12px;
     padding-inline: 15px;
   }
   .hero-footnote {
@@ -1328,7 +1328,7 @@ img {
     font-size: 34px;
   }
   .project-metrics {
-    gap: 8px;
+    gap: 24px;
   }
   .project-metrics dd {
     font-size: 25px;

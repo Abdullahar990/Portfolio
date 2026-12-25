@@ -175,3 +175,13 @@ test('notebook links of a row stand on one line; experience text lines up with i
   const [li, tags] = await page.locator('.experience-description').first().evaluate((el) => [el.querySelector('li'), el.querySelector('.project-stack') ?? el.lastElementChild].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().left; }));
   expect(Math.abs(li - tags)).toBeLessThanOrEqual(1);
 });
+
+test('buttons keep a readable text size at every width', async ({ page, viewport }) => {
+  test.skip(viewport.width < 700, 'sets its own widths');
+  await page.goto('/');
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    const sizes = await page.locator('.button').evaluateAll((all) => all.map((b) => parseFloat(getComputedStyle(b).fontSize)));
+    expect(Math.min(...sizes), `${width}px`).toBeGreaterThanOrEqual(14);
+  }
+});
