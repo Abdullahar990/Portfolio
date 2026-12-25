@@ -159,6 +159,7 @@ img {
   font-weight: 700;
   font-size: 34px;
   letter-spacing: -0.08em;
+  white-space: nowrap;
 }
 /* The rust dot is part of the mark, drawn rather than typed: text on glass is ink only. */
 .wordmark i {
@@ -549,6 +550,7 @@ img {
 .project-metrics div {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   gap: 6px;
 }
 .project-metrics dd {
@@ -1538,6 +1540,7 @@ img {
   line-height: 1.04;
   letter-spacing: -0.055em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .case-intro-summary {
   font-size: 16px;
@@ -2002,8 +2005,17 @@ img {
   }
 }
 @media (max-width: 399px) {
+  /* "Appointments." has to fit 320px, or its full stop drops to a line of its own. */
   .case-intro h1 {
-    font-size: 44px;
+    font-size: min(44px, 11.8vw);
+  }
+  .case-topbar a {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .case-topbar .wordmark {
+    flex: none;
+    padding-inline: 0;
   }
   .project-cover {
     padding: 20px;
@@ -2258,6 +2270,9 @@ img {
 .notebook-figure {
   margin-bottom: 16px;
 }
+.featured-project h3 {
+  text-wrap: balance;
+}
 @media (max-width: 599px) {
   .featured-project .project-metrics {
     grid-template-columns: minmax(0, 1fr);
@@ -2268,8 +2283,10 @@ img {
     justify-content: space-between;
     align-items: baseline;
   }
+  .featured-project .project-metrics dt {
+    flex: none;
+  }
   .featured-project .project-metrics dd {
     font-size: 19px;
-    text-align: right;
   }
 }

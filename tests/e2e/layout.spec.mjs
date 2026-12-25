@@ -84,7 +84,18 @@ test('a jump to a section leaves air under the bar', async ({ page }) => {
   }
 });
 
-const SLUGS = ['guardiansense', 'vehicle-counter', 'check-inn', 'spare-parts', 'health-appointments', 'disease-prediction', 'forest-segmentation', 'license-plate', 'campus-polls', 'face-mask'];
+const SLUGS = [
+  'guardiansense',
+  'vehicle-counter',
+  'check-inn',
+  'spare-parts',
+  'health-appointments',
+  'disease-prediction',
+  'forest-segmentation',
+  'license-plate',
+  'campus-polls',
+  'face-mask',
+];
 
 test.describe('case study head', () => {
   test.skip(({ viewport }) => viewport.width < 700, 'sets its own widths');
@@ -108,4 +119,43 @@ test.describe('case study head', () => {
       }
     });
   }
+});
+
+test.describe('narrow phones and card rows', () => {
+  test.skip(({ viewport }) => viewport.width < 700, 'sets its own widths');
+
+  test('the case study bar and title fit a 320px screen', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const slug of SLUGS) {
+      await page.goto(`/projects/${slug}`);
+      await page.evaluate(() => document.fonts.ready);
+      const bar = await page.locator('.case-topbar').boundingBox();
+      const mark = await page.locator('.case-topbar .wordmark').boundingBox();
+      expect(mark.y, `${slug}: wordmark inside the bar`).toBeGreaterThanOrEqual(bar.y);
+      expect(mark.y + mark.height).toBeLessThanOrEqual(bar.y + bar.height);
+      const alone = await page.locator('.case-intro h1').evaluate((h1) => {
+        const last = document.createRange();
+        const text = h1.firstChild;
+        last.setStart(text, text.length - 1);
+        last.setEnd(text, text.length);
+        const dot = h1.querySelector('span').getBoundingClientRect();
+        return dot.top - last.getBoundingClientRect().top > 5;
+      });
+      expect(alone, `${slug}: the full stop stays with its word`).toBe(false);
+    }
+  });
+
+  test('the values of a lead project start on one line', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    for (const width of WIDTHS.filter((w) => w >= 600)) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const list of await page.locator('.featured-project .project-metrics').all()) {
+        const tops = await list
+          .locator('dd')
+          .evaluateAll((all) => all.map((dd) => Math.round(dd.getBoundingClientRect().top)));
+        expect(new Set(tops).size, `value tops ${tops} at ${width}px`).toBe(1);
+      }
+    }
+  });
 });
