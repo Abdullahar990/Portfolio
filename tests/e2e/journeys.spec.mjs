@@ -68,3 +68,23 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.case-shots img')).toHaveCount(2);
   });
 });
+
+test('a browser without 3D graphics gets the still drawing, no button for it and no errors', async ({
+  page,
+  viewport,
+}) => {
+  test.skip(viewport.width < 600, 'phones always get the still drawing');
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+      return /webgl/.test(kind) ? null : original.call(this, kind, ...rest);
+    };
+  });
+  const noProblems = watch(page);
+  await page.goto('/');
+  await expect(page.locator('.sculpture-fallback')).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.visual-pause')).toHaveCount(0);
+  await expect(page.locator('.visual-footer')).toContainText('A study in layers');
+  noProblems();
+});

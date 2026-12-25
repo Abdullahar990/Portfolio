@@ -7,6 +7,13 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 const HeroSculpture = dynamic(() => import('@/scenes/HeroSculpture'), { ssr: false });
 
+// Asked before the 3D drawing starts: without WebGL it would only log errors over the still drawing.
+function hasWebGL() {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  return !!gl;
+}
+
 export default function HeroVisual() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -14,13 +21,19 @@ export default function HeroVisual() {
   const [pageVisible, setPageVisible] = useState(true);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)', true);
   const mobile = useMediaQuery('(max-width: 599px)', true);
+  const [webgl, setWebgl] = useState(false);
+  const moving = !reducedMotion && !mobile && webgl;
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
-      rootMargin: '100px',
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setVisible(entry.isIntersecting);
+        if (entry.isIntersecting && !reducedMotion && !mobile) setWebgl(hasWebGL());
+      },
+      { rootMargin: '100px' },
+    );
     observer.observe(element);
     const onVisibility = () => setPageVisible(document.visibilityState === 'visible');
     document.addEventListener('visibilitychange', onVisibility);
@@ -28,7 +41,7 @@ export default function HeroVisual() {
       observer.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, []);
+  }, [reducedMotion, mobile]);
 
   return (
     <div
@@ -49,12 +62,12 @@ export default function HeroVisual() {
           <i />
         </div>
       </div>
-      {!reducedMotion && !mobile && visible && (
+      {moving && visible && (
         <div className="hero-canvas" aria-hidden="true">
           <HeroSculpture active={visible && pageVisible && !paused} mobile={mobile} />
         </div>
       )}
-      {!reducedMotion && !mobile && visible && (
+      {moving && visible && (
         <button
           className="visual-pause glass"
           onClick={() => setPaused(!paused)}
@@ -70,9 +83,7 @@ export default function HeroVisual() {
           A little structure.
           <br />A lot of possibility.
         </p>
-        <span className="eyebrow">
-          {reducedMotion || mobile ? 'A study in layers' : 'Drag to explore'}
-        </span>
+        <span className="eyebrow">{moving ? 'Drag to explore' : 'A study in layers'}</span>
       </div>
     </div>
   );
