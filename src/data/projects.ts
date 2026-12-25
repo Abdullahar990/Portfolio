@@ -3,8 +3,8 @@ export const projectsData = [
     slug: 'vehicle-counter',
     shots: {
       desktop:
-        'Vehicle Counter after a count: a motorway with a line across it, and 3 cars and 1 truck counted in, 1 car out.',
-      phone: 'Vehicle Counter on a phone after a count of the same motorway video.',
+        'Vehicle Counter after a count: a city freeway with traffic both ways and a line across it, with 14 vehicles counted in and 22 out.',
+      phone: 'Vehicle Counter on a phone after a count of the same freeway video.',
     },
     featured: {
       line: 'Vehicle counting that runs in your browser.',
@@ -24,13 +24,13 @@ export const projectsData = [
     overview:
       'This is a browser port of a Flask app, which is kept in legacy-flask/. YOLOv8n is exported to ONNX and run with ONNX Runtime Web, through WebGPU when it is available and on the processor otherwise. A small tracker follows each box between frames, and a line counter records vehicles moving in or out.',
     scope:
-      'On the bundled 14-second clip the counts match those from the original Python version: 3 cars and 1 truck in, 1 car out. No accuracy has been measured. The tracker is simpler than the one in Python, so vehicles that hide each other can swap identities. Only the first 60 seconds of a video are analysed.',
+      'The bundled clip is 14 seconds of a city freeway with traffic both ways, from Mixkit under its Free License. On it this browser version counts 14 vehicles in (13 cars, 1 truck) and 22 out (21 cars, 1 bus). The original Python version counts 14 cars in and 21 cars out: close, but not the same. No accuracy has been measured. The tracker is simpler than the one in Python, so vehicles that hide each other can swap identities. Only the first 60 seconds of a video are analysed.',
     nextIteration:
       'Label several videos, measure counting accuracy by vehicle class and handle vehicles that hide each other.',
     metrics: [
       { label: 'Model', value: 'YOLOv8n' },
-      { label: 'Sample clip, in', value: '3 cars, 1 truck' },
-      { label: 'Sample clip, out', value: '1 car' },
+      { label: 'Sample clip, in / out', value: '14 / 22' },
+      { label: 'Python version, in / out', value: '14 / 21' },
       { label: 'Measured accuracy', value: 'None' },
     ],
     tech: ['JavaScript', 'ONNX Runtime Web', 'YOLOv8n', 'WebGPU', 'Web Workers'],
@@ -48,7 +48,7 @@ export const projectsData = [
       {
         title: 'Check against Python',
         description:
-          'A test replays saved detections and expects the same counts that the Python tracker gave on the sample clip.',
+          'A test replays saved detections of the sample clip and expects this version’s own counts, which are close to but not the same as the Python version’s.',
       },
     ],
     stages: [
