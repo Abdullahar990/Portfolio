@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Activity,
+  FileInput,
   Search,
   BrainCircuit,
   Package,
@@ -127,6 +128,7 @@ export default function ProjectCover({ project }: { project: Project }) {
       <div className="project-cover-flow">
         <div>
           <span>01 / INPUT</span>
+          <FileInput size={25} strokeWidth={1.3} aria-hidden="true" />
           <strong>{cover.input}</strong>
         </div>
         <ArrowRight size={18} aria-hidden="true" />

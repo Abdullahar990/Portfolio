@@ -9,7 +9,7 @@ export const projectsData = [
     featured: {
       line: 'Vehicle counting that runs in your browser.',
       description:
-        'YOLOv8n finds vehicles and counts those that cross a line in a video. A video you choose never leaves your device. No accuracy has been measured.',
+        'YOLOv8n finds vehicles and counts those that cross a line in a video. A video you choose never leaves your device.',
     },
     title: 'Vehicle Counter',
     subtitle: 'Vehicle detection and line counting in the browser',
@@ -553,7 +553,7 @@ export const projectsData = [
     github: 'https://github.com/Abdullahar990/Forest_Segmentation',
     sourceLabel: 'View repository',
     summary:
-      'A university deep learning assignment comparing a U-Net with a ResNet50 encoder trained from scratch against ImageNet transfer learning. The transfer run failed to learn.',
+      'A university deep learning assignment comparing a U-Net with a ResNet50 encoder trained from scratch against ImageNet transfer learning.',
     overviewTitle: 'Two training runs, one of which failed.',
     overview:
       'The task is to mark which pixels of an aerial image are forest. Both runs use a U-Net with a ResNet50 encoder on the Kaggle augmented forest segmentation dataset, split into 3,575 training, 511 validation and 1,022 test images, at 128 × 128 with a batch size of 8. The model trained from scratch for 100 epochs reached a test IoU of 0.701, accuracy 0.774, precision 0.771, recall 0.886 and F1 0.824. The ImageNet transfer model, trained for 50 frozen and 50 fine-tuning epochs, reached IoU 0.599, accuracy 0.599, precision 0.599, recall 1.000 and F1 0.749.',

@@ -83,3 +83,29 @@ test('a jump to a section leaves air under the bar', async ({ page }) => {
     expect(label.y - (bar.y + bar.height), id).toBeGreaterThanOrEqual(24);
   }
 });
+
+const SLUGS = ['guardiansense', 'vehicle-counter', 'check-inn', 'spare-parts', 'health-appointments', 'disease-prediction', 'forest-segmentation', 'license-plate', 'campus-polls', 'face-mask'];
+
+test.describe('case study head', () => {
+  test.skip(({ viewport }) => viewport.width < 700, 'sets its own widths');
+  for (const slug of SLUGS) {
+    test(`${slug}: every step has its icon and the scores stand on one line`, async ({ page }) => {
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/projects/${slug}`);
+        const steps = page.locator('.project-cover-flow > div');
+        await expect(steps).toHaveCount(3);
+        for (const step of await steps.all()) await expect(step.locator('svg')).toHaveCount(1);
+        const rows = await page.locator('.case-facts dd').evaluateAll((all) => {
+          const tops = {};
+          for (const dd of all) {
+            const row = Math.round(dd.parentElement.getBoundingClientRect().top);
+            (tops[row] ??= new Set()).add(Math.round(dd.getBoundingClientRect().top));
+          }
+          return Object.values(tops).map((t) => [...t]);
+        });
+        for (const row of rows) expect(row, `score tops at ${width}px`).toHaveLength(1);
+      }
+    });
+  }
+});
