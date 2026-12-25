@@ -2220,6 +2220,10 @@ img {
   font-size: 13px;
   color: var(--ink-dim);
 }
+.case-shots figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 @media (max-width: 599px) {
   .case-shots {
     grid-template-columns: minmax(0, 1fr);

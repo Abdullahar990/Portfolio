@@ -85,6 +85,12 @@ export const projectsData = [
         'Check INN: a photo with the heading Pick a city, book a room, above a search for place and dates.',
       phone: 'Check INN on a phone: the same heading and the search for place and dates.',
     },
+    photo: {
+      author: 'Alexkom000',
+      source: 'https://commons.wikimedia.org/wiki/File:2025-10-27_Sunset_in_Ferrel_2.jpg',
+      licence: 'CC BY 4.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    },
     featured: {
       line: 'Hotel booking where the database blocks double booking.',
       description:

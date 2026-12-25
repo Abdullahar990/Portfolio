@@ -101,7 +101,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 sizes="(max-width: 599px) 260px, (max-width: 1279px) 21vw, 260px"
                 quality={85}
               />
-              <figcaption>Screenshot of the live demo</figcaption>
+              <figcaption>
+                Screenshot of the live demo
+                {project.photo && (
+                  <>
+                    . Photo in it by <a href={project.photo.source}>{project.photo.author}</a>,{' '}
+                    <a href={project.photo.licenceUrl}>{project.photo.licence}</a>, resized
+                  </>
+                )}
+              </figcaption>
             </figure>
           )}
           <section id="project-overview" className="case-overview" aria-labelledby="overview-title">
