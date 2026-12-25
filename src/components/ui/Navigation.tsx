@@ -102,7 +102,7 @@ export default function Navigation() {
       </nav>
       {/* A sibling of the bar: glass is never put inside glass. */}
       {open && (
-        <div ref={menu} id="mobile-navigation" className="shell mobile-navigation glass">
+        <div ref={menu} id="mobile-navigation" className="shell mobile-navigation menu glass">
           {links.map((link, index) => (
             <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
               <span className="eyebrow">0{index + 1}</span>

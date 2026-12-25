@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { expectGlassContrast, expectLayout, withoutBackdropFilter } from '../checks.mjs';
+import {
+  WIDTHS,
+  expectBlur,
+  expectGlassContrast,
+  expectLayout,
+  expectScrollbars,
+  withoutBackdropFilter,
+} from '../checks.mjs';
+import { PAGES } from './pages.mjs';
 
 const MAIN = 'nav[aria-label="Main navigation"]';
 
@@ -98,4 +106,47 @@ test('no backdrop-filter: a solid bar that still reads', async ({ page }) => {
   await withoutBackdropFilter(page);
   await page.goto('/');
   await expectGlassContrast(page, MAIN);
+});
+
+// The site has one theme: a dark colour scheme must not change that.
+for (const colorScheme of ['light', 'dark']) {
+  test(`the glass still blurs when the lens cannot draw (${colorScheme})`, async ({
+    page,
+    viewport,
+  }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expectBlur(page, MAIN);
+    await page.locator('.portrait figcaption').scrollIntoViewIfNeeded();
+    await expectBlur(page, '.portrait figcaption');
+    if (viewport.width < 800) {
+      await page.getByRole('button', { name: 'Open navigation menu' }).click();
+      await expectBlur(page, '#mobile-navigation');
+    }
+    for (const path of ['/projects/check-inn', '/notebooks']) {
+      await page.goto(path);
+      await expectBlur(page, '.case-topbar');
+    }
+    if (viewport.width >= 600) {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto('/');
+      await page.getByRole('button', { name: 'Pause sculpture animation' }).click();
+      await expectBlur(page, '.visual-pause');
+    }
+  });
+}
+
+test('no page or menu shows a raw scrollbar', async ({ page, viewport }) => {
+  for (const path of Object.values(PAGES)) {
+    await page.goto(path);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: width < 700 ? 844 : 900 });
+      await expectScrollbars(page);
+    }
+  }
+  if (viewport.width >= 800) return;
+  await page.setViewportSize({ width: 700, height: 360 }); // a phone on its side
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open navigation menu' }).click();
+  await expectScrollbars(page);
 });

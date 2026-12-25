@@ -25,7 +25,8 @@
   --glass-edge-hi: rgb(255 254 248 / 0.95);
   --glass-edge-lo: rgb(255 254 248 / 0.35);
   --glass-rim: rgb(36 41 34 / 0.14);
-  --glass-shadow: 0 1px 2px rgb(36 41 34 / 0.1), 0 12px 32px -8px rgb(36 41 34 / 0.28);
+  --glass-shadow: 0 1px 2px rgb(36 41 34 / 0.05), 0 4px 14px -6px rgb(36 41 34 / 0.1);
+  --float-shadow: 0 1px 2px rgb(36 41 34 / 0.1), 0 12px 32px -8px rgb(36 41 34 / 0.28);
   --glass-press: rgb(36 41 34 / 0.08);
 }
 @theme inline {
@@ -222,6 +223,7 @@ img {
   border-radius: 28px;
   max-height: calc(100dvh - 100px);
   overflow-y: auto;
+  scrollbar-width: none;
 }
 .mobile-navigation a {
   display: flex;
