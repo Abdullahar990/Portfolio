@@ -18,7 +18,12 @@ const apps = [
     steps: [{ click: 'button:has-text("demo login")' }, { wait: 8000 }],
   },
   { slug: 'health-appointments', url: 'https://abdullah-health-demo.vercel.app', steps: [] },
-  { slug: 'spare-parts', url: 'https://abdullah-spare-parts.vercel.app', steps: [] },
+  {
+    slug: 'spare-parts',
+    url: 'https://abdullah-spare-parts.vercel.app',
+    // Makes one demo account per size, which the app deletes after 24 hours.
+    steps: [{ click: 'button:has-text("Start demo")' }, { wait: 8000 }],
+  },
   {
     slug: 'disease-prediction',
     url: 'https://abdullah-disease-demo.vercel.app',
@@ -31,7 +36,13 @@ const apps = [
   },
 ];
 const sizes = [
-  { suffix: '', width: 1600, height: 1000, context: { viewport: { width: 1600, height: 1000 } } },
+  {
+    suffix: '',
+    width: 1600,
+    height: 1000,
+    // A laptop's window at a higher density, so the text stays readable when the picture is shown small.
+    context: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.25 },
+  },
   {
     suffix: '-phone',
     width: 780,

@@ -3,9 +3,8 @@ export const projectsData = [
     slug: 'vehicle-counter',
     shots: {
       desktop:
-        'Vehicle Counter: a motorway video with a counting line across it and a count of vehicles in and out.',
-      phone:
-        'Vehicle Counter on a phone: the motorway video with its counting line, above or below its controls.',
+        'Vehicle Counter after a count: a motorway with a line across it, and 3 cars and 1 truck counted in, 1 car out.',
+      phone: 'Vehicle Counter on a phone after a count of the same motorway video.',
     },
     featured: {
       line: 'Vehicle counting that runs in your browser.',
@@ -160,8 +159,8 @@ export const projectsData = [
     slug: 'guardiansense',
     shots: {
       desktop:
-        'GuardianSense hospital portal with made-up data: a demo notice, navigation and incidents with their status.',
-      phone: 'GuardianSense hospital portal on a phone, with made-up incidents and their status.',
+        'GuardianSense hospital portal: a queue of made-up incidents with their status and a Dispatch button for each unassigned one.',
+      phone: 'The hospital portal on a phone, with the same queue of made-up incidents.',
     },
     title: 'Guardian Sense',
     subtitle: 'Phone-based accident detection and three response portals',
@@ -246,8 +245,8 @@ export const projectsData = [
     slug: 'health-appointments',
     shots: {
       desktop:
-        'Clinic booking demo: a notice that it is not a real health service, above the way into booking with made-up doctors.',
-      phone: 'The clinic booking demo on a phone, with the same notice above the way into booking.',
+        'Clinic Demo: the question Who would you like to see, a filter by field, and made-up doctors with their next free time.',
+      phone: 'Clinic Demo on a phone, with the same list of made-up doctors.',
     },
     title: 'Health Appointments',
     subtitle: 'A clinic booking demo with a private clinic per visitor',
@@ -317,9 +316,8 @@ export const projectsData = [
     slug: 'spare-parts',
     shots: {
       desktop:
-        'Spare Parts: a table of made-up car parts with price and stock, behind a card with a Start demo button.',
-      phone:
-        'Spare Parts on a phone: the list of made-up parts and the card with the Start demo button.',
+        'Spare Parts: a table of made-up products with suppliers, prices and stock bars; one part is out of stock and two are low.',
+      phone: 'Spare Parts on a phone: the same products as a list with stock bars.',
     },
     title: 'Spare Parts Management',
     subtitle: 'An inventory app ported from PHP to Next.js and Supabase',
@@ -463,8 +461,9 @@ export const projectsData = [
   {
     slug: 'campus-polls',
     shots: {
-      desktop: 'Campus Polls: the polling page of the demo, with its polls and controls.',
-      phone: 'Campus Polls on a phone: the polling page of the demo.',
+      desktop:
+        'Campus Polls after a vote: four programming languages with their share as bars, the chosen one marked Your vote.',
+      phone: 'Campus Polls on a phone, showing the same poll after a vote.',
     },
     title: 'Campus Polls',
     subtitle: 'A React polling demo that runs in the browser',
