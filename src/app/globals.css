@@ -87,6 +87,10 @@ dl,
 dd {
   margin: 0;
 }
+p,
+li {
+  text-wrap: pretty;
+}
 h1,
 h2,
 h3 {
