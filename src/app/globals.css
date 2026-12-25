@@ -1328,7 +1328,7 @@ img {
     font-size: 34px;
   }
   .project-metrics {
-    gap: 24px;
+    gap: 8px;
   }
   .project-metrics dd {
     font-size: 25px;
@@ -2301,5 +2301,11 @@ img {
   }
   .featured-project .project-metrics dd {
     font-size: 19px;
+  }
+}
+/* On tablets the values are as wide as their columns, so two of them would read as one phrase. */
+@media (min-width: 600px) and (max-width: 1100px) {
+  .featured-project .project-metrics {
+    gap: 28px;
   }
 }
