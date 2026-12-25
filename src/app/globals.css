@@ -789,18 +789,14 @@ img {
   margin-top: 8px;
 }
 .experience-description ul {
-  padding-left: 15px;
+  padding: 0;
   margin: 0 0 12px;
 }
 .experience-description li {
   font-size: 16px;
   line-height: 1.9;
   color: var(--ink-dim);
-  padding-left: 4px;
   margin-bottom: 8px;
-}
-.experience-description li::marker {
-  color: #9eaa91;
 }
 .skills-layout {
   display: grid;
@@ -1581,6 +1577,7 @@ img {
 }
 .project-cover-heading {
   font-family: var(--font-space-grotesk);
+  text-wrap: balance;
   font-size: 33px;
   letter-spacing: -0.04em;
   line-height: 1.1;
@@ -2269,7 +2266,17 @@ img {
 .notebooks-page h3 {
   overflow-wrap: anywhere;
 }
+/* The links of a row stand on one line, however long the texts are. */
+.notebooks-page article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.notebooks-page article > .text-link {
+  margin-top: auto;
+}
 .notebook-figure {
+  width: 100%;
   margin-bottom: 16px;
 }
 .featured-project h3 {

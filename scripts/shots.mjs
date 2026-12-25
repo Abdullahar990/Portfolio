@@ -11,7 +11,12 @@ const apps = [
     url: 'https://abdullah-vehicle-counter.vercel.app',
     steps: [{ click: 'button:has-text("sample")' }, { text: 'Done: ' }],
   },
-  { slug: 'check-inn', url: 'https://abdullah-check-inn.vercel.app', steps: [] },
+  {
+    slug: 'check-inn',
+    url: 'https://abdullah-check-inn.vercel.app',
+    // At the top, a thin strip of the next section would show under the photo.
+    steps: [{ scroll: 150 }],
+  },
   {
     slug: 'guardiansense',
     url: 'https://abdullah-guardiansense-hospital.vercel.app',
@@ -79,6 +84,8 @@ try {
             .first()
             .waitFor({ timeout: 240000 })
             .catch(() => console.warn(`${app.slug}: "${step.text}" never appeared`));
+        else if (step.scroll)
+          await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), step.scroll);
         else if (step.wait) await page.waitForTimeout(step.wait);
         else if (await page.locator(step.click).first().isVisible()) {
           await page.locator(step.click).first().click();

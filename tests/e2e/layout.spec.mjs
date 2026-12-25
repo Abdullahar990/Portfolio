@@ -159,3 +159,19 @@ test.describe('narrow phones and card rows', () => {
     }
   });
 });
+
+test('notebook links of a row stand on one line; experience text lines up with its tags', async ({ page, viewport }) => {
+  test.skip(viewport.width < 700, 'phones have one column');
+  await page.goto('/notebooks');
+  const rows = await page.locator('.case-decisions').evaluateAll((all) =>
+    all.map((group) => {
+      const tops = {};
+      for (const card of group.querySelectorAll('article')) (tops[Math.round(card.getBoundingClientRect().top)] ??= new Set()).add(Math.round([...card.querySelectorAll('.text-link')].at(-1).getBoundingClientRect().bottom));
+      return Object.values(tops).map((bottoms) => bottoms.size);
+    }),
+  );
+  expect(rows.flat().every((n) => n === 1), JSON.stringify(rows)).toBe(true);
+  await page.goto('/');
+  const [li, tags] = await page.locator('.experience-description').first().evaluate((el) => [el.querySelector('li'), el.querySelector('.project-stack') ?? el.lastElementChild].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().left; }));
+  expect(Math.abs(li - tags)).toBeLessThanOrEqual(1);
+});
