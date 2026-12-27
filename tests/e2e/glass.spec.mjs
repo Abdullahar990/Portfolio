@@ -7,7 +7,7 @@ import {
   expectScrollbars,
   withoutBackdropFilter,
 } from '../checks.mjs';
-import { PAGES } from './pages.mjs';
+import { PAGES, moves } from './pages.mjs';
 
 const MAIN = 'nav[aria-label="Main navigation"]';
 
@@ -30,10 +30,11 @@ test('text on the picture labels keeps its contrast', async ({ page }) => {
   await expectGlassContrast(page, '.portrait figcaption');
 });
 
-test('text on the Pause button keeps its contrast', async ({ page, viewport }) => {
+test('text on the Pause button keeps its contrast', async ({ page, viewport, browserName }) => {
   test.skip(viewport.width < 600, 'phones get the still drawing');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
+  test.skip(!(await moves(page, browserName)), 'no 3D graphics here');
   await page.getByRole('button', { name: 'Pause sculpture animation' }).click();
   await expectGlassContrast(page, '.visual-pause');
 });
@@ -113,6 +114,7 @@ for (const colorScheme of ['light', 'dark']) {
   test(`the glass still blurs when the lens cannot draw (${colorScheme})`, async ({
     page,
     viewport,
+    browserName,
   }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     await page.goto('/');
@@ -127,7 +129,7 @@ for (const colorScheme of ['light', 'dark']) {
       await page.goto(path);
       await expectBlur(page, '.case-topbar');
     }
-    if (viewport.width >= 600) {
+    if (viewport.width >= 600 && (await moves(page, browserName))) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/');
       await page.getByRole('button', { name: 'Pause sculpture animation' }).click();

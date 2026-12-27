@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { watch } from '../checks.mjs';
+import { moves } from './pages.mjs';
 
 test('the two lead projects offer the live demo first, then the case study', async ({ page }) => {
   const noProblems = watch(page);
@@ -36,9 +37,10 @@ test('GuardianSense keeps its figures and limits in the case study', async ({ pa
   await expect(page.locator('.case-scope')).toContainText('not ready for real use');
 });
 
-test('the sculpture can be paused and played', async ({ page, viewport }) => {
+test('the sculpture can be paused and played', async ({ page, viewport, browserName }) => {
   test.skip(viewport.width < 600, 'phones get the still drawing');
   await page.goto('/');
+  test.skip(!(await moves(page, browserName)), 'no 3D graphics here');
   await page.getByRole('button', { name: 'Pause sculpture animation' }).click();
   const play = page.getByRole('button', { name: 'Play sculpture animation' });
   await expect(play).toHaveAttribute('aria-pressed', 'true');
